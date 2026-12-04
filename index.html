@@ -154,7 +154,7 @@ else if(el.classList.contains('card')){const x=data.find(d=>d.id===el.dataset.id
 else if(el.id==='md'&&(e.target.id==='md'))el.classList.remove('on')});
 document.addEventListener('click',e=>{if(e.target.dataset.x)document.getElementById('md').classList.remove('on')});
 ['q','ty','pr'].forEach(i=>document.getElementById(i).addEventListener('input',view));
-fetch(SB+'/rest/v1/listings?select=*&status=eq.approved&order=created_at.desc',{headers:{apikey:KEY}}).then(r=>r.json()).then(r=>{data=r.map(x=>({id:x.id,titleAr:x.title_ar,titleEn:x.title_en,type:x.type,rooms:x.rooms,area:x.area,baseSar:Number(x.base_sar),color:x.color,photo:x.photo_path}));view()}).catch(()=>view());
+fetch(SB+'/rest/v1/listings_public?select=*&order=created_at.desc',{headers:{apikey:KEY}}).then(r=>r.json()).then(r=>{data=r.map(x=>({id:x.id,titleAr:x.title_ar,titleEn:x.title_en,type:x.type,rooms:x.rooms,area:x.area,baseSar:Number(x.base_sar),color:x.color,photo:((x.photos||[])[0]||null)}));view()}).catch(()=>view());
 tr();
 </script>
 </body></html>

@@ -1,0 +1,25 @@
+name: deploy-ui2
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/deploy-ui2.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundle
+        run: |
+          test -d deploy2 || { echo "no deploy2 dir"; exit 0; }
+          cat deploy2/b64.* | tr -d '\n' | base64 -d > /tmp/b2.tgz
+          tar tzf /tmp/b2.tgz > /dev/null
+          tar xzf /tmp/b2.tgz
+          test -f app/index.html
+          rm -rf deploy2
+          git config user.name "bayteo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "app: Haraj-density pass (type, icons, cards, transitions)" || echo nothing
+          git push

@@ -8,11 +8,12 @@
 <link rel="canonical" href="https://bayteo.github.io/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="BAYTEO"><meta property="og:title" content="BAYTEO | بيوتو - عقارات حول العالم"><meta property="og:description" content="BAYTEO: ابحث عن بيتك التالي. شراء وإيجار وعقارات موثّقة."><meta property="og:url" content="https://bayteo.github.io/"><meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"BAYTEO","url":"https://bayteo.github.io/","inLanguage":["ar","en"]}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3D3A'/%3E%3Cpath d='M12 32 32 14l20 18v18H38V38H26v12H12z' fill='%23F4B740'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f5a46'/%3E%3Cpath d='M12 32 32 14l20 18v18H38V38H26v12H12z' fill='%23d9a441'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/baytee.css"><script src="assets/icons.js"></script>
 <style>
-:root{--ink:#0f1f1e;--g:#0B3D3A;--g2:#14635e;--gold:#F4B740;--bg:#faf8f4;--mut:#5d6b6a;--line:#e6e2d9;--card:#fff}
+:root{--ink:#17211c;--g:#0f5a46;--g2:#146b52;--gold:#d9a441;--bg:#f6f3ec;--mut:#64706a;--line:#e6e1d6;--card:#fff}
 *{box-sizing:border-box;margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+body{font-family:var(--bt-f);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg);line-height:1.5}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -23,8 +24,8 @@ header{position:sticky;top:0;z-index:20;background:rgba(250,248,244,.92);backdro
 .nav nav a:hover{color:var(--g)}
 .btn{border:0;cursor:pointer;font:inherit;border-radius:12px;padding:10px 18px;font-weight:700}
 .b1{background:var(--g);color:#fff}.b2{background:var(--gold);color:#2a1d00}.b3{background:#fff;border:1px solid var(--line);color:var(--ink)}
-.hero{background:linear-gradient(135deg,#0B3D3A 0%,#14635e 60%,#1d7f78 100%);color:#fff;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(244,183,64,.28),transparent 65%)}
+.hero{background:linear-gradient(180deg,rgba(8,56,44,.62),rgba(8,40,31,.9)),url(assets/img/villa2-l.webp) center/cover #0b4637;color:#fff;position:relative;overflow:hidden}
+
 .hero .wrap{padding:72px 20px 110px;position:relative;z-index:1}
 .hero h1{font-size:clamp(32px,5vw,56px);line-height:1.15;max-width:700px;font-weight:800}
 .hero p{margin-top:14px;font-size:18px;opacity:.85;max-width:560px}
@@ -44,7 +45,7 @@ h2{font-size:30px;font-weight:800;color:var(--g)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
 .card{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:.2s;cursor:pointer}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,61,58,.14)}
-.ph{height:190px;position:relative}
+.ph{aspect-ratio:4/3;position:relative;background:#dfe7e2;overflow:hidden}.ph img{transition:transform .4s}.card:hover .ph img{transform:scale(1.04)}.ill{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;padding:1px 9px;border-radius:9px}
 .ph svg{width:100%;height:100%;display:block}
 .tag{position:absolute;top:12px;inset-inline-start:12px;background:rgba(255,255,255,.95);border-radius:999px;font-size:12px;font-weight:700;padding:4px 10px;color:var(--g)}
 .heart{position:absolute;top:10px;inset-inline-end:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);border:0;cursor:pointer;font-size:17px}
@@ -60,10 +61,10 @@ h2{font-size:30px;font-weight:800;color:var(--g)}
 .why{background:#fff;border-block:1px solid var(--line)}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:28px}
 .feat div{padding:22px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
-.feat i{font-style:normal;font-size:28px}.feat h3{margin:10px 0 4px;font-size:18px;color:var(--g)}.feat p{color:var(--mut);font-size:14px}
+.feat i{font-style:normal;display:inline-flex;width:52px;height:52px;border-radius:16px;background:#e3f1ec;color:var(--g);align-items:center;justify-content:center}.feat h3{margin:10px 0 4px;font-size:18px;color:var(--g)}.feat p{color:var(--mut);font-size:14px}
 .cta{background:var(--g);color:#fff;border-radius:28px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cta h2{color:#fff}
-footer{background:#08201f;color:#c8d6d4;padding:44px 0 26px;font-size:14px}
+footer{background:#0b3d31;color:#c8d6d4;padding:44px 0 26px;font-size:14px}
 .fg{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer a{display:block;margin-top:8px;opacity:.8}
 .lang{font-size:14px}
@@ -75,7 +76,7 @@ footer a{display:block;margin-top:8px;opacity:.8}
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="logo" href="#"><i><svg width="20" height="20" viewBox="0 0 64 64"><path d="M8 32 32 10l24 22v24H40V40H24v16H8z" fill="#F4B740"/></svg></i>BAYTEO</a>
+<a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0f5a46"/><path d="M13 31 32 14l19 17" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 29v21h26V29" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 50V39a5 5 0 0 1 10 0v11" fill="#d9a441"/></svg>BAYTEO</a>
 <nav><a href="#listings" data-t="n1">العقارات</a><a href="#cities" data-t="n2">المدن</a><a href="#why" data-t="n3">لماذا بيوتو</a><a href="#list" data-t="n4">أضف عقارك</a></nav>
 <div style="display:flex;gap:10px;align-items:center"><button class="btn b3 lang" id="lang">English</button><a class="btn b1" id="appbtn" href="app/" data-t="app">حمّل التطبيق</a></div>
 </div></header>
@@ -107,10 +108,10 @@ footer a{display:block;margin-top:8px;opacity:.8}
 <section class="why" id="why"><div class="wrap">
 <h2 data-t="h2c">لماذا بيوتو؟</h2>
 <div class="feat">
-<div><i>✅</i><h3 data-t="f1">إعلانات موثّقة</h3><p data-t="f1p">كل إعلان يمر على مراجعة الإدارة قبل ما يظهر لك.</p></div>
-<div><i>💱</i><h3 data-t="f2">أسعار بعملتك</h3><p data-t="f2p">السعودية والإمارات ومصر وتركيا بعملاتها.</p></div>
-<div><i>📅</i><h3 data-t="f3">حجز معاينة</h3><p data-t="f3p">احجز موعد زيارة من التطبيق أو الموقع.</p></div>
-<div><i>📱</i><h3 data-t="f4">تطبيق سريع</h3><p data-t="f4p">ثبّته على جوالك واحفظ مفضلتك.</p></div>
+<div><i><i data-i="badge-check" data-s="26"></i></i><h3 data-t="f1">إعلانات موثّقة</h3><p data-t="f1p">كل إعلان يمر على مراجعة الإدارة قبل ما يظهر لك.</p></div>
+<div><i><i data-i="banknote" data-s="26"></i></i><h3 data-t="f2">أسعار بعملتك</h3><p data-t="f2p">السعودية والإمارات ومصر وتركيا بعملاتها.</p></div>
+<div><i><i data-i="calendar-days" data-s="26"></i></i><h3 data-t="f3">حجز معاينة</h3><p data-t="f3p">احجز موعد زيارة من التطبيق أو الموقع.</p></div>
+<div><i><i data-i="phone" data-s="26"></i></i><h3 data-t="f4">تطبيق سريع</h3><p data-t="f4p">ثبّته على جوالك واحفظ مفضلتك.</p></div>
 </div></div></section>
 
 <section id="list"><div class="wrap"><div class="cta">
@@ -119,28 +120,28 @@ footer a{display:block;margin-top:8px;opacity:.8}
 
 <footer><div class="wrap fg">
 <div><div class="logo" style="color:#fff">BAYTEO</div><p style="margin-top:8px;opacity:.7" data-t="ft">عقارات حول العالم</p></div>
-<div><b data-t="fl">روابط</b><a href="app/" data-t="app">حمّل التطبيق</a><a href="admin/">Admin</a></div>
+<div><b data-t="fl">روابط</b><a href="app/" data-t="app">حمّل التطبيق</a><a href="credits/" data-t="cr">Photo credits</a><a href="design/">Design system</a><a href="admin/">Admin</a></div>
 <div style="opacity:.6;align-self:end">© 2026 BAYTEO</div></div></footer>
 
 <div class="modal" id="md"><div class="mb"><div class="ph" id="mph"></div><div class="cb" id="mbd"></div></div></div>
 
 <script>
 const SB='https://mcodbcxqdpyryeepbknw.supabase.co',KEY='sb_publishable_eGHtld2jG9FkJmvuL9_H2g_PLFuGKsq';
-const T={ar:{n1:'العقارات',n2:'المدن',n3:'لماذا بيوتو',n4:'أضف عقارك',app:'حمّل التطبيق',h1:'اعثر على بيتك التالي في أي مكان في العالم',hp:'عقارات موثّقة للبيع والإيجار، بأسعار واضحة وحجز معاينة بضغطة واحدة.',all:'الكل',rent:'إيجار',buy:'شراء',anyT:'كل الأنواع',apt:'شقة',villa:'فيلا',office:'مكتب',anyP:'أي سعر',search:'بحث',st1:'عقار متاح',st2:'دول',st3:'إعلانات تمت مراجعتها',h2a:'عقارات مميزة',sa:'أحدث ما اعتمدته الإدارة',h2b:'استكشف حسب الدولة',sb:'أسعار بالعملة المحلية',h2c:'لماذا بيوتو؟',f1:'إعلانات موثّقة',f1p:'كل إعلان يمر على مراجعة الإدارة قبل ما يظهر لك.',f2:'أسعار بعملتك',f2p:'السعودية والإمارات ومصر وتركيا بعملاتها.',f3:'حجز معاينة',f3p:'احجز موعد زيارة من التطبيق أو الموقع.',f4:'تطبيق سريع',f4p:'ثبّته على جوالك واحفظ مفضلتك.',c1:'عندك عقار؟ أضفه مجاناً',c2:'انشر إعلانك من التطبيق ويراجعه فريقنا.',c3:'أضف عقارك',ft:'عقارات حول العالم',fl:'روابط',ph1:'ابحث بالاسم أو المدينة',none:'لا توجد عقارات مطابقة',rooms:'غرف',m2:'م²',book:'احجز معاينة في التطبيق',close:'إغلاق',ver:'موثّق'},
-en:{n1:'Properties',n2:'Countries',n3:'Why BAYTEO',n4:'List property',app:'Get the app',h1:'Find your next home anywhere in the world',hp:'Verified homes to buy or rent, clear prices and one-tap viewing bookings.',all:'All',rent:'Rent',buy:'Buy',anyT:'All types',apt:'Apartment',villa:'Villa',office:'Office',anyP:'Any price',search:'Search',st1:'Listings',st2:'Countries',st3:'Reviewed listings',h2a:'Featured properties',sa:'Latest approved by our team',h2b:'Explore by country',sb:'Prices in local currency',h2c:'Why BAYTEO?',f1:'Verified listings',f1p:'Every listing is reviewed by our team before you see it.',f2:'Prices in your currency',f2p:'Saudi Arabia, UAE, Egypt and Turkey in local currency.',f3:'Book a viewing',f3p:'Schedule a visit from the app or website.',f4:'Fast app',f4p:'Install it on your phone and save favorites.',c1:'Own a property? List it free',c2:'Post from the app and our team reviews it.',c3:'List property',ft:'Homes around the world',fl:'Links',ph1:'Search by name or city',none:'No matching properties',rooms:'rooms',m2:'m²',book:'Book a viewing in the app',close:'Close',ver:'Verified'}};
+const T={ar:{cr:'مصادر الصور',n1:'العقارات',n2:'المدن',n3:'لماذا بيوتو',n4:'أضف عقارك',app:'حمّل التطبيق',h1:'اعثر على بيتك التالي في أي مكان في العالم',hp:'عقارات موثّقة للبيع والإيجار، بأسعار واضحة وحجز معاينة بضغطة واحدة.',all:'الكل',rent:'إيجار',buy:'شراء',anyT:'كل الأنواع',apt:'شقة',villa:'فيلا',office:'مكتب',anyP:'أي سعر',search:'بحث',st1:'عقار متاح',st2:'دول',st3:'إعلانات تمت مراجعتها',h2a:'عقارات مميزة',sa:'أحدث ما اعتمدته الإدارة',h2b:'استكشف حسب الدولة',sb:'أسعار بالعملة المحلية',h2c:'لماذا بيوتو؟',f1:'إعلانات موثّقة',f1p:'كل إعلان يمر على مراجعة الإدارة قبل ما يظهر لك.',f2:'أسعار بعملتك',f2p:'السعودية والإمارات ومصر وتركيا بعملاتها.',f3:'حجز معاينة',f3p:'احجز موعد زيارة من التطبيق أو الموقع.',f4:'تطبيق سريع',f4p:'ثبّته على جوالك واحفظ مفضلتك.',c1:'عندك عقار؟ أضفه مجاناً',c2:'انشر إعلانك من التطبيق ويراجعه فريقنا.',c3:'أضف عقارك',ft:'عقارات حول العالم',fl:'روابط',ph1:'ابحث بالاسم أو المدينة',none:'لا توجد عقارات مطابقة',rooms:'غرف',m2:'م²',book:'احجز معاينة في التطبيق',close:'إغلاق',ver:'موثّق'},
+en:{n1:'Properties',n2:'Countries',n3:'Why BAYTEO',n4:'List property',app:'Get the app',h1:'Find your next home anywhere in the world',hp:'Verified homes to buy or rent, clear prices and one-tap viewing bookings.',all:'All',rent:'Rent',buy:'Buy',anyT:'All types',apt:'Apartment',villa:'Villa',office:'Office',anyP:'Any price',search:'Search',st1:'Listings',st2:'Countries',st3:'Reviewed listings',h2a:'Featured properties',sa:'Latest approved by our team',h2b:'Explore by country',sb:'Prices in local currency',h2c:'Why BAYTEO?',f1:'Verified listings',f1p:'Every listing is reviewed by our team before you see it.',f2:'Prices in your currency',f2p:'Saudi Arabia, UAE, Egypt and Turkey in local currency.',f3:'Book a viewing',f3p:'Schedule a visit from the app or website.',f4:'Fast app',f4p:'Install it on your phone and save favorites.',c1:'Own a property? List it free',c2:'Post from the app and our team reviews it.',c3:'List property',ft:'Homes around the world',fl:'Links',ph1:'Search by name or city',none:'No matching properties',rooms:'rooms',m2:'m²',book:'Book a viewing in the app',close:'Close',ver:'Verified',cr:'Photo credits'}};
 const CUR={SA:{r:1,ar:'ر.س',en:'SAR',n:['السعودية','Saudi Arabia'],c:['#0B3D3A','#1d7f78']},AE:{r:0.98,ar:'د.إ',en:'AED',n:['الإمارات','UAE'],c:['#7a4b12','#d9962b']},EG:{r:13,ar:'ج.م',en:'EGP',n:['مصر','Egypt'],c:['#5a2d0c','#c0763a']},TR:{r:8.7,ar:'ل.ت',en:'TRY',n:['تركيا','Türkiye'],c:['#7b1f2b','#d1495b']}};
 let L='ar',mode='all',C='SA',data=[],fav=JSON.parse(localStorage.getItem('bf')||'[]');
 const t=k=>T[L][k]||k;
-const fmt=v=>Math.round(v*CUR[C].r).toLocaleString(L==='ar'?'ar-SA':'en-US')+' '+CUR[C][L];
+const fmt=v=>Math.round(v*CUR[C].r).toLocaleString('en-US')+' '+CUR[C][L];
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PH=p=>p?`<img src="${SB}/storage/v1/object/public/photos/${encodeURI(String(p)).replace(/"/g,'%22')}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:null;
-function art(c,i,ph){const im=PH(ph);if(im)return im;const p=[['#cfe8e3','#8cc3ba'],['#f6e3bd','#e9b866'],['#d8e0f0','#93a8d4'],['#e9d6e4','#c597b8']][i%4];const col=c&&/^#[0-9a-fA-F]{3,8}$/.test(c)?c:'#14635e';
-return `<svg viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="300" height="190" fill="url(#g${i})"/><circle cx="${240-i*8}" cy="40" r="22" fill="#fff" opacity=".8"/><rect y="150" width="300" height="40" fill="${p[1]}" opacity=".55"/><rect x="70" y="70" width="110" height="85" fill="${col}"/><path d="M60 72 125 28l65 44z" fill="#0f1f1e" opacity=".85"/><rect x="190" y="95" width="55" height="60" fill="${col}" opacity=".75"/><rect x="85" y="88" width="22" height="22" fill="#fff" opacity=".85"/><rect x="143" y="88" width="22" height="22" fill="#fff" opacity=".85"/><rect x="112" y="120" width="26" height="35" fill="#F4B740"/></svg>`}
+const ILLS={apartment:['apt1','apt2','apt3'],villa:['villa1','villa2','villa3','villa4','villa5'],office:['apt2','apt1']};
+function art(c,i,ph,k){const im=PH(ph);if(im)return im;const a=ILLS[k||'apartment']||ILLS.apartment;return `<img src="assets/img/${a[i%a.length]}-s.webp" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block"><span class="ill">${L==='ar'?'صورة توضيحية':'Illustrative photo'}</span>`}
 const tn={apartment:'apt',villa:'villa',office:'office'};
 function kind(x){const s=((x.titleAr||'')+' '+(x.titleEn||'')).toLowerCase();return /فيلا|villa|تاون|town/.test(s)?'villa':/مكتب|office/.test(s)?'office':'apartment'}
 function view(){const q=document.getElementById('q').value.trim().toLowerCase(),ty=document.getElementById('ty').value,pr=+document.getElementById('pr').value||1e12;
 const a=data.filter(x=>(!ty||kind(x)===ty)&&x.baseSar<=pr&&(!q||((x.titleAr||'')+(x.titleEn||'')).toLowerCase().includes(q))&&(mode==='all'||(mode==='rent'?x.type==='rent':x.type!=='rent')));
-document.getElementById('grid').innerHTML=a.length?a.map((x,i)=>`<div class="card" data-id="${x.id}"><div class="ph">${art(x.color,i,x.photo)}<span class="tag">✓ ${t('ver')}</span><button class="heart" data-f="${x.id}">${fav.includes(x.id)?'❤️':'🤍'}</button></div><div class="cb"><div class="price">${fmt(x.baseSar)}</div><div class="ct">${E(L==='ar'?x.titleAr:(x.titleEn||x.titleAr))}</div><div class="meta"><span>🛏 ${x.rooms} ${t('rooms')}</span><span>📐 ${x.area} ${t('m2')}</span><span>${t(tn[kind(x)])}</span></div></div></div>`).join(''):`<div class="empty" style="grid-column:1/-1">${t('none')}</div>`;
+document.getElementById('grid').innerHTML=a.length?a.map((x,i)=>`<div class="card" data-id="${x.id}"><div class="ph">${art(x.color,i,x.photo,kind(x))}<span class="tag">${BI('badge-check',13)} ${t('ver')}</span><button class="heart" data-f="${x.id}" aria-label="save" style="display:flex;align-items:center;justify-content:center;color:${fav.includes(x.id)?'#d3364a':'#17211c'}">${BI('heart',18)}</button></div><div class="cb"><div class="price">${fmt(x.baseSar)}</div><div class="ct">${E(L==='ar'?x.titleAr:(x.titleEn||x.titleAr))}</div><div class="meta"><span>${BI('bed-double',15)} ${x.rooms} ${t('rooms')}</span><span>${BI('ruler',15)} ${x.area} ${t('m2')}</span><span>${t(tn[kind(x)])}</span></div></div></div>`).join(''):`<div class="empty" style="grid-column:1/-1">${t('none')}</div>`;
 document.getElementById('s1').textContent=data.length;
 document.getElementById('chips').innerHTML=Object.keys(CUR).map(k=>`<button class="chip ${k===C?'on':''}" data-c="${k}">${CUR[k].n[L==='ar'?0:1]} (${CUR[k][L]})</button>`).join('');
 document.getElementById('cgrid').innerHTML=Object.keys(CUR).map(k=>`<div class="city" data-c="${k}" style="background:linear-gradient(135deg,${CUR[k].c[0]},${CUR[k].c[1]})"><div>${CUR[k].n[L==='ar'?0:1]}<small>${CUR[k][L]}</small></div></div>`).join('')}
@@ -150,7 +151,7 @@ if(el.id==='lang'){L=L==='ar'?'en':'ar';tr()}else if(el.id==='go')view();
 else if(el.dataset.m){mode=el.dataset.m;document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b===el));view()}
 else if(el.dataset.c){C=el.dataset.c;view();if(el.classList.contains('city'))document.getElementById('listings').scrollIntoView({behavior:'smooth'})}
 else if(el.dataset.f){e.stopPropagation();const i=fav.indexOf(el.dataset.f);i<0?fav.push(el.dataset.f):fav.splice(i,1);localStorage.setItem('bf',JSON.stringify(fav));view()}
-else if(el.classList.contains('card')){const x=data.find(d=>d.id===el.dataset.id),i=data.indexOf(x);document.getElementById('mph').innerHTML=art(x.color,i,x.photo);document.getElementById('mbd').innerHTML=`<div class="price">${fmt(x.baseSar)}</div><div class="ct" style="font-size:20px">${E(L==='ar'?x.titleAr:(x.titleEn||x.titleAr))}</div><div class="meta"><span>🛏 ${x.rooms} ${t('rooms')}</span><span>📐 ${x.area} ${t('m2')}</span></div><div class="row"><a class="btn b1" href="app/#s=8&p=${x.id}&c=${C}">${t('book')}</a><button class="btn b3" data-x="1">${t('close')}</button></div>`;document.getElementById('md').classList.add('on')}
+else if(el.classList.contains('card')){const x=data.find(d=>d.id===el.dataset.id),i=data.indexOf(x);document.getElementById('mph').innerHTML=art(x.color,i,x.photo,kind(x));document.getElementById('mbd').innerHTML=`<div class="price">${fmt(x.baseSar)}</div><div class="ct" style="font-size:20px">${E(L==='ar'?x.titleAr:(x.titleEn||x.titleAr))}</div><div class="meta"><span>${BI('bed-double',15)} ${x.rooms} ${t('rooms')}</span><span>${BI('ruler',15)} ${x.area} ${t('m2')}</span></div><div class="row"><a class="btn b1" href="app/#s=8&p=${x.id}&c=${C}">${t('book')}</a><button class="btn b3" data-x="1">${t('close')}</button></div>`;document.getElementById('md').classList.add('on')}
 else if(el.id==='md'&&(e.target.id==='md'))el.classList.remove('on')});
 document.addEventListener('click',e=>{if(e.target.dataset.x)document.getElementById('md').classList.remove('on')});
 ['q','ty','pr'].forEach(i=>document.getElementById(i).addEventListener('input',view));

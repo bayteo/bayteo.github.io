@@ -1,0 +1,25 @@
+name: deploy-ui3
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/deploy-ui3.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundle
+        run: |
+          test -d deploy3 || { echo "no deploy3 dir"; exit 0; }
+          cat deploy3/b64.* | tr -d '\n' | base64 -d > /tmp/b3.tgz
+          tar tzf /tmp/b3.tgz > /dev/null
+          tar xzf /tmp/b3.tgz
+          test -f app/index.html
+          rm -rf deploy3
+          git config user.name "bayteo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "app: dark mode, recently viewed, brokerage fee calculator" || echo nothing
+          git push

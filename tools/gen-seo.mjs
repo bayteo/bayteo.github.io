@@ -6,7 +6,7 @@ const KEY=process.env.SB_PUBLISHABLE_KEY||'sb_publishable_eGHtld2jG9FkJmvuL9_H2g
 const ORIGIN='https://bayteo.github.io';
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const J=o=>JSON.stringify(o).replace(/</g,'\\u003c');
-const r=await fetch(SB+'/rest/v1/listings?select=id,title_ar,title_en,type,rooms,baths,area,base_sar,city,district,description,photos,created_at,is_demo,lat,lng&status=eq.approved&order=created_at.desc',{headers:{apikey:KEY}});
+const r=await fetch(SB+'/rest/v1/listings_public?select=id,title_ar,title_en,type,rooms,baths,area,base_sar,city,district,description,photos,created_at,is_demo,lat,lng&order=created_at.desc',{headers:{apikey:KEY}});
 if(!r.ok){console.error('fetch failed',r.status);process.exit(1)}
 const rows=await r.json();
 fs.rmSync('p',{recursive:true,force:true});

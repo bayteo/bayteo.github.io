@@ -1,0 +1,208 @@
+name: apk
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      KS_PASS: ${{ secrets.KS_PASS }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the secret exists (value is never printed)
+        run: test -n "$KS_PASS" || { echo "KS_PASS secret missing"; exit 1; }
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Write the Android project (trusted web activity for https://bayteo.github.io/app/)
+        run: |
+          set -e
+          mkdir -p android/app/src/main/res/values android/app/src/main/res/xml
+          cat > android/settings.gradle <<'X'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS); repositories { google(); mavenCentral() } }
+          rootProject.name = 'BAYTEO'
+          include ':app'
+          X
+          cat > android/build.gradle <<'X'
+          plugins { id 'com.android.application' version '8.2.2' apply false }
+          X
+          printf 'android.useAndroidX=true\norg.gradle.jvmargs=-Xmx2g\n' > android/gradle.properties
+          cat > android/app/build.gradle <<'X'
+          plugins { id 'com.android.application' }
+          android {
+            namespace 'com.bayteo.app'
+            compileSdk 34
+            defaultConfig { applicationId 'com.bayteo.app'; minSdk 21; targetSdk 34; versionCode 1; versionName '1.0' }
+            signingConfigs { release {
+              storeFile file(System.getenv('KS_PATH')); storePassword System.getenv('KS_PASS')
+              keyAlias 'bayteo'; keyPassword System.getenv('KS_PASS') } }
+            buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+            compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+          }
+          dependencies {
+            implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+            implementation 'androidx.appcompat:appcompat:1.6.1'
+          }
+          X
+          cat > android/app/src/main/AndroidManifest.xml <<'X'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application android:allowBackup="true" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+              <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
+              <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="true" android:label="@string/app_name">
+                <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="https://bayteo.github.io/app/" />
+                <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/primary" />
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN" />
+                  <category android:name="android.intent.category.LAUNCHER" />
+                </intent-filter>
+                <intent-filter android:autoVerify="true">
+                  <action android:name="android.intent.action.VIEW" />
+                  <category android:name="android.intent.category.DEFAULT" />
+                  <category android:name="android.intent.category.BROWSABLE" />
+                  <data android:scheme="https" android:host="bayteo.github.io" android:pathPrefix="/app/" />
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          X
+          cat > android/app/src/main/res/values/strings.xml <<'X'
+          <resources>
+            <string name="app_name">BAYTEO</string>
+            <string name="asset_statements">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://bayteo.github.io\"}}]</string>
+          </resources>
+          X
+          printf '<resources><color name="primary">#56744F</color></resources>\n' > android/app/src/main/res/values/colors.xml
+      - name: Draw the launcher icons (same house logo as the site)
+        run: |
+          python3 - <<'X'
+          import zlib,struct,os
+          def png(path,n,rgba):
+              raw=b''.join(b'\x00'+bytes(rgba[y*n*4:(y+1)*n*4]) for y in range(n))
+              def ch(t,d): 
+                  c=struct.pack('>I',len(d))+t+d
+                  return c+struct.pack('>I',zlib.crc32(t+d)&0xffffffff)
+              open(path,'wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',n,n,8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw,9))+ch(b'IEND',b''))
+          house=[(12,32),(32,14),(52,32),(52,50),(38,50),(38,38),(26,38),(26,50),(12,50)]
+          def inpoly(x,y,p):
+              c=False;j=len(p)-1
+              for i in range(len(p)):
+                  xi,yi=p[i];xj,yj=p[j]
+                  if (yi>y)!=(yj>y) and x<(xj-xi)*(y-yi)/(yj-yi)+xi: c=not c
+                  j=i
+              return c
+          def inrr(x,y,r=16):
+              if x<0 or y<0 or x>64 or y>64: return False
+              cx=min(max(x,r),64-r);cy=min(max(y,r),64-r)
+              return (x-cx)**2+(y-cy)**2<=r*r
+          def px(x,y):
+              if not inrr(x,y): return (0,0,0,0)
+              if inpoly(x,y,house): return (0xe3,0xb2,0x5c,255)
+              return (0x56,0x74,0x4f,255)
+          for d,n in (('mdpi',48),('hdpi',72),('xhdpi',96),('xxhdpi',144),('xxxhdpi',192)):
+              ss=3;buf=bytearray()
+              for y in range(n):
+                  for x in range(n):
+                      a=[0,0,0,0]
+                      for sy in range(ss):
+                          for sx in range(ss):
+                              q=px((x+(sx+.5)/ss)*64/n,(y+(sy+.5)/ss)*64/n)
+                              w=q[3]/255
+                              a[0]+=q[0]*w;a[1]+=q[1]*w;a[2]+=q[2]*w;a[3]+=q[3]
+                      k=ss*ss;al=a[3]/k
+                      if al>0: buf+=bytes((round(a[0]/(a[3]/255)),round(a[1]/(a[3]/255)),round(a[2]/(a[3]/255)),round(al)))
+                      else: buf+=bytes((0,0,0,0))
+              os.makedirs('android/app/src/main/res/mipmap-'+d,exist_ok=True)
+              png('android/app/src/main/res/mipmap-'+d+'/ic_launcher.png',n,buf)
+          X
+          ls android/app/src/main/res/mipmap-xxxhdpi
+      - name: Signing key (created once, kept encrypted with the vault passphrase)
+        run: |
+          set -e
+          if [ -f android/keystore.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -in android/keystore.enc -out /tmp/bayteo.p12 -pass env:KS_PASS
+            echo "existing signing key loaded"
+          else
+            keytool -genkeypair -storetype PKCS12 -keystore /tmp/bayteo.p12 -alias bayteo -keyalg RSA -keysize 2048 -validity 10000 -storepass "$KS_PASS" -keypass "$KS_PASS" -dname "CN=BAYTEO, O=BAYTEO, C=SA"
+            openssl enc -aes-256-cbc -pbkdf2 -in /tmp/bayteo.p12 -out android/keystore.enc -pass env:KS_PASS
+            echo "new signing key created"
+          fi
+      - name: Build the signed APK
+        working-directory: android
+        env:
+          KS_PATH: /tmp/bayteo.p12
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          gradle assembleRelease --no-daemon --stacktrace
+          ls -l app/build/outputs/apk/release/
+      - name: Publish (download page, APK, asset links)
+        run: |
+          set -e
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          FP=$(keytool -list -v -keystore /tmp/bayteo.p12 -alias bayteo -storepass "$KS_PASS" | grep 'SHA256:' | head -1 | awk '{print $2}')
+          echo "certificate SHA-256 (public): $FP"
+          mkdir -p download .well-known
+          cp "$APK" download/BAYTEO.apk
+          touch .nojekyll
+          printf '[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.bayteo.app","sha256_cert_fingerprints":["%s"]}}]\n' "$FP" > .well-known/assetlinks.json
+          SIZE=$(du -h download/BAYTEO.apk | cut -f1)
+          SUM=$(sha256sum download/BAYTEO.apk | cut -d' ' -f1)
+          cat > download/index.html <<X
+          <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحميل تطبيق BAYTEO</title>
+          <style>body{font-family:system-ui,sans-serif;background:#f4f1ea;color:#222;max-width:560px;margin:0 auto;padding:20px;line-height:1.8}a.b{display:block;background:#56744f;color:#fff;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:700;margin:18px 0}small{color:#666;word-break:break-all}</style></head><body>
+          <h1>تطبيق BAYTEO لأندرويد</h1>
+          <a class="b" href="BAYTEO.apk">تحميل التطبيق (APK) - $SIZE</a>
+          <ol><li>اضغط زر التحميل وانتظر انتهاء التنزيل.</li><li>افتح الملف من إشعار التنزيلات أو من تطبيق الملفات.</li><li>إذا ظهر تنبيه، اضغط الإعدادات ثم فعّل «السماح من هذا المصدر» (التثبيت من مصادر غير معروفة) ثم ارجع واضغط تثبيت.</li><li>افتح BAYTEO من الشاشة الرئيسية.</li></ol>
+          <p>التطبيق يفتح نفس موقع التطبيق <a href="/app/">bayteo.github.io/app</a> ويحتاج متصفح Chrome على الجوال. التحديثات تظهر تلقائياً لأن الصفحات تُحمّل من الموقع.</p>
+          <p><small>بصمة الملف SHA-256: $SUM</small></p></body></html>
+          X
+          git config user.name "bayteo-apk-bot"; git config user.email "bot@users.noreply.github.com"
+          git add download .well-known .nojekyll android/keystore.enc
+          git commit -m "apk build: download page, apk, asset links" || echo "nothing to commit"
+          git pull --rebase -q || true
+          git push -q
+          echo "SHA256 of APK: $SUM"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: download/BAYTEO.apk
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Write the smoke script
+        run: |
+          cat > emu.sh <<'X'
+          adb install -r BAYTEO.apk
+          adb shell pm list packages com.bayteo.app
+          adb shell monkey -p com.bayteo.app -c android.intent.category.LAUNCHER 1
+          sleep 20
+          adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -3
+          adb shell pidof com.bayteo.app
+          adb exec-out screencap -p > emu-screen.png
+          ls -l emu-screen.png
+          X
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          script: bash emu.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-screenshot
+          path: emu-screen.png

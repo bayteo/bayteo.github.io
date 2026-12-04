@@ -1,0 +1,25 @@
+name: deploy-ui
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/deploy-ui.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundle
+        run: |
+          test -d deploy || { echo "no deploy dir"; exit 0; }
+          cat deploy/b64.* | tr -d '\n' | base64 -d > /tmp/bundle.tgz
+          tar tzf /tmp/bundle.tgz > /dev/null
+          tar xzf /tmp/bundle.tgz
+          test -f app/index.html && test -f assets/baytee.css && test -f index.html
+          rm -rf deploy
+          git config user.name "bayteo-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A
+          git commit -m "UI upgrade: BAYTEO design system, customer app, business portal, admin" || echo nothing
+          git push

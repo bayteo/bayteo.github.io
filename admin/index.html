@@ -1,492 +1,84 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BAYTEO | لوحة الإدارة</title>
-<meta name="theme-color" content="#0F293A">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22BAYTEO%22%2C%20%22short_name%22%3A%20%22BAYTEO%22%2C%20%22start_url%22%3A%20%22./%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%230F293A%22%2C%20%22theme_color%22%3A%20%22%230F293A%22%2C%20%22lang%22%3A%20%22ar%22%2C%20%22dir%22%3A%20%22rtl%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/svg%2Bxml%2C%253Csvg%2520xmlns%253D%2522http%253A//www.w3.org/2000/svg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%2520width%253D%2522512%2522%2520height%253D%2522512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522112%2522%2520fill%253D%2522%25230F293A%2522/%253E%253Cg%2520transform%253D%2522translate%252896%252C100%2529%2520scale%25284.4%2529%2522%253E%253Crect%2520x%253D%25224%2522%2520y%253D%252210%2522%2520width%253D%252214%2522%2520height%253D%252254%2522%2520rx%253D%25223%2522%2520fill%253D%2522%2523FFFFFF%2522/%253E%253Crect%2520x%253D%252258%2522%2520y%253D%252210%2522%2520width%253D%252214%2522%2520height%253D%252254%2522%2520rx%253D%25223%2522%2520fill%253D%2522%2523FFFFFF%2522/%253E%253Cpath%2520d%253D%2522M4%252027%2520L38%25203%2520L72%252027%2520L72%252042%2520L38%252018%2520L4%252042%2520Z%2522%2520fill%253D%2522%252338B2A3%2522/%253E%253Crect%2520x%253D%252218%2522%2520y%253D%252239%2522%2520width%253D%252240%2522%2520height%253D%252212%2522%2520rx%253D%25222%2522%2520fill%253D%2522%2523FFFFFF%2522/%253E%253Ccircle%2520cx%253D%252238%2522%2520cy%253D%252224%2522%2520r%253D%25224.5%2522%2520fill%253D%2522%2523E0886B%2522/%253E%253C/g%253E%253C/svg%253E%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <script type="module" crossorigin>(function(){const n=document.createElement("link").relList;if(n&&n.supports&&n.supports("modulepreload"))return;for(const i of document.querySelectorAll('link[rel="modulepreload"]'))r(i);new MutationObserver(i=>{for(const o of i)if(o.type==="childList")for(const l of o.addedNodes)l.tagName==="LINK"&&l.rel==="modulepreload"&&r(l)}).observe(document,{childList:!0,subtree:!0});function s(i){const o={};return i.integrity&&(o.integrity=i.integrity),i.referrerPolicy&&(o.referrerPolicy=i.referrerPolicy),i.crossOrigin==="use-credentials"?o.credentials="include":i.crossOrigin==="anonymous"?o.credentials="omit":o.credentials="same-origin",o}function r(i){if(i.ep)return;i.ep=!0;const o=s(i);fetch(i.href,o)}})();const T="https://mcodbcxqdpyryeepbknw.supabase.co",I="sb_publishable_eGHtld2jG9FkJmvuL9_H2g_PLFuGKsq",$="bayteo_admin_session",M=t=>({id:t.id,titleAr:t.title_ar,titleEn:t.title_en,type:t.type,rooms:t.rooms,area:t.area,baseSar:Number(t.base_sar),color:t.color,status:t.status,verified:t.verified});function D(){var t;try{return((t=JSON.parse(localStorage.getItem($)||"null"))==null?void 0:t.access_token)||null}catch{return null}}function R(t={}){const n={apikey:I,"Content-Type":"application/json",...t},s=D();return s&&(n.Authorization="Bearer "+s),n}async function A(t,n={}){const s=await fetch(T+t,{...n,headers:R(n.headers)});if(!s.ok)throw new Error(await s.text());return s.status===204?null:s.json().catch(()=>null)}async function L(){return(await A("/rest/v1/listings?select=*&order=created_at.desc")).map(M)}async function U(t){await A("/rest/v1/listings",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({title_ar:t.titleAr,title_en:t.titleEn,type:t.type,rooms:t.rooms,area:t.area,base_sar:t.baseSar,color:t.color,status:"pending",verified:!1})})}async function H(t,n,s){/^[0-9a-f-]{36}$/.test(t)&&await A("/rest/v1/bookings",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({listing_id:t,phone:n,country:s})})}async function S(t,n){await A("/rest/v1/listings?id=eq."+t,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:n,verified:n==="approved"})})}async function J(t,n){var i,o;const s=await fetch(T+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:I,"Content-Type":"application/json"},body:JSON.stringify({email:t,password:n})});if(!s.ok)throw new Error("bad login");const r=await s.json();return localStorage.setItem($,JSON.stringify({access_token:r.access_token,refresh_token:r.refresh_token,email:(i=r.user)==null?void 0:i.email,exp:Date.now()+(r.expires_in-60)*1e3})),(o=r.user)==null?void 0:o.email}function K(){try{const t=JSON.parse(localStorage.getItem($)||"null");return t&&t.exp>Date.now()?t:null}catch{return null}}function G(){localStorage.removeItem($)}const q="admin",b={SA:{code:"SA",flag:"🇸🇦",nameAr:"السعودية",nameEn:"Saudi Arabia",currency:"SAR",rate:1,dial:"+966",lang:"ar",dir:"rtl",cities:["الرياض — حي الملقا","جدة — أبحر الشمالية","الخبر — الحزام الذهبي"],featuredCity:"الرياض"},AE:{code:"AE",flag:"🇦🇪",nameAr:"الإمارات",nameEn:"UAE",currency:"AED",rate:.98,dial:"+971",lang:"ar",dir:"rtl",cities:["دبي — وسط المدينة","أبوظبي — جزيرة السعديات","الشارقة — المجاز"],featuredCity:"دبي"},UK:{code:"UK",flag:"🇬🇧",nameAr:"المملكة المتحدة",nameEn:"United Kingdom",currency:"GBP",rate:.21,dial:"+44",lang:"en",dir:"ltr",cities:["London — Kensington","Manchester — Deansgate","Edinburgh — New Town"],featuredCity:"London"},US:{code:"US",flag:"🇺🇸",nameAr:"الولايات المتحدة",nameEn:"United States",currency:"USD",rate:.27,dial:"+1",lang:"en",dir:"ltr",cities:["New York — Manhattan","Austin — Downtown","Miami — Brickell"],featuredCity:"New York"}},F=[{id:1,title:"1. شاشة البداية",logo:"نسخة داكنة عمودية",desc:"شاشة الإطلاق الرسمية بهوية BAYTEO الداكنة (#0F293A) والشعار الهندسي الكامل مع عبارة Find your place in the world."},{id:2,title:"2. اختيار الدولة",logo:"شعار أعلى الشاشة",desc:"يظهر شعار BAYTEO بوضوح في الأعلى مع النص المطلوب وعند اختيار أي دولة تتحدث العملة والمدن في كل الشاشات فوراً."},{id:3,title:"3. التسجيل بالجوال",logo:"شعار الترويسة المدمج",desc:"إدخال رقم الجوال مع رمز الاتصال الدولي المرتبط تلقائياً بالدولة المختارة."},{id:4,title:"4. التحقق OTP",logo:"شعار الترويسة المدمج",desc:"تأكيد الهوية عبر 4 خانات تحقق تفاعلية بإطار يشمي نشط (#146B61)."},{id:5,title:"5. المعلومات الشخصية",logo:"شعار أعلى شريط التقدم",desc:"تسجيل الاسم والبريد والصفة (مشتري أو وسيط) مع حفظ البيانات في الملف الشخصي."},{id:6,title:"6. اختيار العنوان",logo:"شعار أعلى شريط التقدم",desc:"تحديد الحي والمدينة المحلية على الخريطة التفاعلية بناءً على السوق المختار."},{id:7,title:"7. إعداد التفضيلات",logo:"شعار أعلى شريط التقدم",desc:"اختيار نوع العقارات المفضلة والميزانية لتخصيص الصفحة الرئيسية."},{id:8,title:"8. الصفحة الرئيسية",logo:"شعار علوي + الدولة + البحث + الإشعارات + الحساب",desc:"الواجهة الرئيسية الموحدة: يظهر شعار BAYTEO في الأعلى بجانب شارة الدولة والبحث والإشعارات والحساب الشخصي."},{id:9,title:"9. صفحات العقارات",logo:"شعار الترويسة + فلتر التصنيف",desc:"استعراض جميع العقارات مع إمكانية التصفية حسب النوع وإضافة العقارات للمفضلة."},{id:10,title:"10. صفحة البحث",logo:"شعار الترويسة + بحث فوري",desc:"محرك بحث تفاعلي يفرز العقارات لحظياً حسب الكلمة المفتاحية وعدد الغرف."},{id:11,title:"11. تفاصيل العقار",logo:"شارة BAYTEO الموثقة",desc:"عرض مواصفات العقار كاملة، جولة 360°، والسعر بالعملة المحلية مع زر حجز المعاينة."},{id:12,title:"12. إضافة إعلان",logo:"شعار الترويسة الرسمي",desc:"نموذج تفاعلي لإضافة عقار جديد يظهر فوراً في قوائم العقارات والصفحة الرئيسية."},{id:13,title:"13. الملف الشخصي",logo:"شعار الغلاف الداكن",desc:"يعرض بيانات المستخدم وإعلاناته النشطة والمفضلة وطلبات المعاينة المسجلة."},{id:14,title:"14. الاشتراكات",logo:"BAYTEO Basic / Global Pro",desc:"باقات الاشتراك الموحدة عالمياً مع تحويل الأسعار تلقائياً للعملة المحلية."},{id:15,title:"15. الإعدادات",logo:"شعار الترويسة الرسمي",desc:"إدارة الدولة واللغة والعملة والإشعارات دون تغيير التصميم العام."},{id:16,title:"16. الموقع الإلكتروني",logo:"شعار الهيدر العلوي للمتصفح",desc:"تجربة سطح المكتب المتكاملة على bayteo.com بنفس الهوية والألوان."},{id:17,title:"17. لوحة الإدارة",logo:"شعار القائمة الجانبية",desc:"لوحة تحكم مركزية لمراقبة الأسواق العالمية واعتماد أو رفض الإعلانات."}];let e={mode:"mobile",screen:1,country:"SA",phone:"55 123 4567",otp:["4","8","2","9"],userName:"أحمد المنصور",userEmail:"ahmed@bayteo.com",userRole:"وسيط عقاري موثق",selectedCityIdx:0,prefs:["شراء سكني","استثمار"],searchQuery:"",propFilter:"all",roomFilter:0,selectedPropId:null,favorites:[],bookings:[],activePlan:"Pro",notificationsOn:!0,listings:[],admin:null};function v(t="light",n=28){const s=t==="dark"?"#FFFFFF":"#0F293A";return`<svg viewBox="0 0 76 72" width="${n}" height="${n}" class="shrink-0">
-    <rect x="4" y="10" width="14" height="54" rx="3" fill="${s}"/>
-    <rect x="58" y="10" width="14" height="54" rx="3" fill="${s}"/>
-    <path d="M4 27 L38 3 L72 27 L72 42 L38 18 L4 42 Z" fill="${t==="dark"?"#38B2A3":"#146B61"}"/>
-    <rect x="18" y="39" width="40" height="12" rx="2" fill="${s}"/>
-    <circle cx="38" cy="24" r="4.5" fill="${t==="dark"?"#E0886B":"#C66B4E"}"/>
-  </svg>`}function w(t){const n=b[e.country];return Math.round(t*n.rate).toLocaleString("en-US")+" "+n.currency}function p(t){const n=document.getElementById("toast-box");document.getElementById("toast-msg").textContent=t,n.classList.remove("hidden"),clearTimeout(window._toastTimer),window._toastTimer=setTimeout(()=>n.classList.add("hidden"),2800)}function g(t){e.screen=t,t===16?e.mode="web":t===17?e.mode="admin":e.mode="mobile",c()}function Q(t){e.mode=t,t==="web"?e.screen=16:t==="admin"?e.screen=17:e.screen>=16&&(e.screen=8),c()}function z(){document.getElementById("global-country").value=e.country,document.querySelectorAll(".mode-btn").forEach(r=>{const i=r.dataset.mode===e.mode;r.className=`mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ${i?"bg-[#0F293A] text-white":"text-slate-700 hover:bg-white"}`});const t=document.getElementById("screen-nav");t.innerHTML=F.map(r=>`
-    <button type="button" data-jump="${r.id}" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition ${e.screen===r.id?"screen-pill-active":"bg-slate-50 text-slate-700 border-slate-200 hover:border-[#146B61]"}">${r.title}</button>
-  `).join("");const n=b[e.country],s=F.find(r=>r.id===e.screen)||F[0];document.getElementById("spec-step-badge").textContent=`الشاشة ${s.id} من 17`,document.getElementById("spec-title").textContent=s.title,document.getElementById("spec-desc").textContent=s.desc,document.getElementById("spec-logo-rule").textContent=s.logo,document.getElementById("spec-locale-rule").textContent=`${n.nameAr} (${n.currency})`}function f(t="",n=!1){const s=b[e.country];return`
-    <div class="px-4 py-3 bg-white border-b border-slate-100 flex items-center justify-between sticky top-0 z-10">
-      <div class="flex items-center gap-2">
-        ${n?'<button type="button" data-action="back" class="w-7 h-7 rounded-full bg-slate-100 flex items-center justify-center text-xs font-bold text-[#0F293A]">←</button>':""}
-        ${v("light",22)}
-        <span class="latin font-extrabold text-sm tracking-wider text-[#0F293A]">BAYTEO</span>
-      </div>
-      ${t?`<span class="text-xs font-bold text-slate-600">${t}</span>`:`<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#E2ECEA] text-[#0F293A]">${s.flag} ${s.currency}</span>`}
-    </div>
-  `}function m(t){return`
-    <div class="bg-white border-t border-slate-200 px-2 py-2 flex items-center justify-around shrink-0">
-      ${[{id:8,label:"الرئيسية",icon:"⌂"},{id:9,label:"العقارات",icon:"◫"},{id:12,label:"أضف إعلان",icon:"+"},{id:13,label:"حسابي",icon:"☺"},{id:15,label:"الإعدادات",icon:"⚙"}].map(s=>`
-        <button type="button" data-jump="${s.id}" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg ${t===s.id?"text-[#146B61] font-bold":"text-slate-500"}">
-          <span class="text-base leading-none">${s.icon}</span>
-          <span class="text-[10px]">${s.label}</span>
-        </button>
-      `).join("")}
-    </div>
-  `}function P(){const t=b[e.country],n=document.getElementById("phone-shell"),s=document.getElementById("phone-statusbar"),r=document.getElementById("mobile-screen-body"),i=e.screen;i===1?(n.style.background="#0F293A",s.className="px-6 pt-3 pb-1.5 flex items-center justify-between text-[11px] font-semibold latin shrink-0 text-white"):(n.style.background="#FFFFFF",s.className="px-6 pt-3 pb-1.5 flex items-center justify-between text-[11px] font-semibold latin shrink-0 text-[#0F293A]");let o="";if(i===1)o=`
-      <div class="h-full flex flex-col items-center justify-between py-16 px-6 text-center text-white">
-        <div></div>
-        <div class="flex flex-col items-center">
-          ${v("dark",88)}
-          <div class="latin text-3xl font-extrabold tracking-[0.2em] mt-5">BAYTEO</div>
-          <div class="latin text-sm text-[#94D2C9] mt-2">Find your place in the world.</div>
-        </div>
-        <button type="button" data-jump="2" class="w-full py-3.5 rounded-xl bg-[#146B61] text-white font-bold text-sm hover:opacity-95 transition">ابدأ رحلتك العقارية</button>
-      </div>`;else if(i===2)o=`
-      <div class="p-5 flex flex-col min-h-full justify-between bg-[#F8FAFC]">
-        <div>
-          <div class="flex flex-col items-center text-center pt-2 pb-5">
-            ${v("light",48)}
-            <div class="latin text-xl font-extrabold tracking-widest text-[#0F293A] mt-2">BAYTEO</div>
-            <div class="latin text-xs text-slate-500 mt-1">Find your place in the world.</div>
-            <div class="text-sm font-bold text-[#0B151E] mt-3">اختر دولتك للبدء.</div>
-          </div>
-          <div class="space-y-2.5">
-            ${Object.values(b).map(l=>`
-              <button type="button" data-select-country="${l.code}" class="w-full p-3.5 rounded-xl bg-white border-2 flex items-center justify-between transition ${e.country===l.code?"border-[#146B61] shadow-sm":"border-slate-200 hover:border-slate-300"}">
-                <div class="flex items-center gap-3">
-                  <span class="text-xl">${l.flag}</span>
-                  <div class="text-right">
-                    <div class="text-sm font-bold text-[#0F293A]">${l.nameAr}</div>
-                    <div class="latin text-[11px] text-slate-500">${l.nameEn}</div>
-                  </div>
-                </div>
-                <span class="latin text-xs font-bold px-2.5 py-1 rounded-full ${e.country===l.code?"bg-[#146B61] text-white":"bg-slate-100 text-slate-600"}">${l.currency}</span>
-              </button>
-            `).join("")}
-          </div>
-        </div>
-        <button type="button" data-jump="3" class="w-full mt-5 py-3.5 rounded-xl bg-[#146B61] text-white font-bold text-sm">متابعة</button>
-      </div>`;else if(i===3)o=f("",!0)+`
-      <div class="p-5 flex flex-col justify-between min-h-[590px]">
-        <div>
-          <h2 class="text-xl font-bold text-[#0F293A] mt-3">تسجيل الدخول برقم الجوال</h2>
-          <p class="text-xs text-slate-500 mt-1">سنرسل رمز تحقق سريع إلى رقمك في ${t.nameAr}.</p>
-          <div class="mt-6">
-            <label class="block text-xs font-semibold text-slate-700 mb-2">رقم الجوال</label>
-            <div class="flex items-center gap-2 latin">
-              <div class="px-3 py-3 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-[#0F293A]">${t.flag} ${t.dial}</div>
-              <input id="inp-phone" type="text" value="${e.phone}" class="flex-1 px-3.5 py-3 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#146B61]">
-            </div>
-          </div>
-        </div>
-        <button type="button" data-jump="4" class="w-full py-3.5 rounded-xl bg-[#146B61] text-white font-bold text-sm">إرسال رمز التحقق</button>
-      </div>`;else if(i===4)o=f("",!0)+`
-      <div class="p-5 flex flex-col justify-between min-h-[590px]">
-        <div>
-          <h2 class="text-xl font-bold text-[#0F293A] mt-3">التحقق من الرمز OTP</h2>
-          <p class="text-xs text-slate-500 mt-1">تم إرسال 4 أرقام إلى <span class="latin font-semibold">${t.dial} ${e.phone}</span></p>
-          <div class="grid grid-cols-4 gap-3 mt-7 latin">
-            ${e.otp.map((l,a)=>`
-              <input type="text" maxlength="1" value="${l}" data-otp="${a}" class="otp-input h-14 text-center text-xl font-extrabold rounded-xl border-2 border-[#146B61] bg-[#F8FAFC] text-[#0F293A] focus:outline-none">
-            `).join("")}
-          </div>
-          <div class="text-center mt-5 text-xs text-slate-500">لم يصلك الرمز؟ <button type="button" data-action="resend-otp" class="text-[#146B61] font-bold">إعادة الإرسال</button></div>
-        </div>
-        <button type="button" data-jump="5" class="w-full py-3.5 rounded-xl bg-[#146B61] text-white font-bold text-sm">تأكيد الدخول</button>
-      </div>`;else if(i===5)o=f("1 / 3")+`
-      <div class="p-5 flex flex-col justify-between min-h-[590px]">
-        <div>
-          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-5"><div class="w-1/3 h-full bg-[#146B61]"></div></div>
-          <h2 class="text-xl font-bold text-[#0F293A]">المعلومات الشخصية</h2>
-          <div class="space-y-3.5 mt-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">الاسم الكامل</label>
-              <input id="inp-name" type="text" value="${e.userName}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">البريد الإلكتروني</label>
-              <input id="inp-email" type="email" value="${e.userEmail}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm latin">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1.5">الصفة في المنصة</label>
-              <div class="grid grid-cols-2 gap-2">
-                ${["مشتري / مستثمر","وسيط عقاري موثق"].map(l=>`
-                  <button type="button" data-role="${l}" class="py-2.5 px-2 rounded-xl text-xs font-bold border ${e.userRole===l?"bg-[#0F293A] text-white border-[#0F293A]":"bg-white text-slate-700 border-slate-200"}">${l}</button>
-                `).join("")}
-              </div>
-            </div>
-          </div>
-        </div>
-        <button type="button" data-jump="6" class="w-full py-3.5 rounded-xl bg-[#146B61] text-white font-bold text-sm">التالي</button>
-      </div>`;else if(i===6)o=f("2 / 3",!0)+`
-      <div class="p-5 flex flex-col justify-between min-h-[590px]">
-        <div>
-          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-5"><div class="w-2/3 h-full bg-[#146B61]"></div></div>
-          <h2 class="text-xl font-bold text-[#0F293A]">اختيار العنوان</h2>
-          <p class="text-xs text-slate-500 mt-1">حدد موقعك المفضل في ${t.nameAr}</p>
-          <div class="mt-4 h-36 rounded-2xl bg-[#E2ECEA] border border-slate-200 relative overflow-hidden flex items-center justify-center">
-            <svg viewBox="0 0 300 120" class="w-full h-full opacity-60">
-              <path d="M0 40 L300 75 M90 0 L130 120 M210 0 L180 120" stroke="#FFFFFF" stroke-width="4" fill="none"/>
-            </svg>
-            <div class="absolute flex flex-col items-center">
-              <div class="w-7 h-7 rounded-full bg-[#146B61] border-4 border-white shadow-md"></div>
-              <span class="mt-1 px-2.5 py-0.5 rounded-full bg-[#0F293A] text-white text-[10px] font-bold">${t.cities[e.selectedCityIdx]}</span>
-            </div>
-          </div>
-          <div class="space-y-2 mt-4">
-            ${t.cities.map((l,a)=>`
-              <button type="button" data-city="${a}" class="w-full p-3 rounded-xl border text-right text-xs font-semibold flex items-center justify-between ${e.selectedCityIdx===a?"border-[#146B61] bg-[#E2ECEA]/40 text-[#0F293A]":"border-slate-200 bg-white text-slate-600"}">
-                <span>${l}</span>
-                <span>${e.selectedCityIdx===a?"✓":""}</span>
-              </button>
-            `).join("")}
-          </div>
-        </div>
-        <button type="button" data-jump="7" class="w-full py-3.5 rounded-xl bg-[#146B61] text-white font-bold text-sm">تثبيت الموقع</button>
-      </div>`;else if(i===7){const l=["شراء سكني","إيجار سنوي","عقار تجاري","استثمار دولي","أراضي ومشاريع"];o=f("3 / 3",!0)+`
-      <div class="p-5 flex flex-col justify-between min-h-[590px]">
-        <div>
-          <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mb-5"><div class="w-full h-full bg-[#146B61]"></div></div>
-          <h2 class="text-xl font-bold text-[#0F293A]">إعداد التفضيلات</h2>
-          <p class="text-xs text-slate-500 mt-1">اختر اهتماماتك العقارية لتخصيص العروض.</p>
-          <div class="flex flex-wrap gap-2 mt-5">
-            ${l.map(a=>{const u=e.prefs.includes(a);return`<button type="button" data-pref="${a}" class="px-3.5 py-2 rounded-full text-xs font-bold border transition ${u?"bg-[#146B61] text-white border-[#146B61]":"bg-slate-50 text-slate-700 border-slate-200"}">${a}</button>`}).join("")}
-          </div>
-        </div>
-        <button type="button" data-jump="8" class="w-full py-3.5 rounded-xl bg-[#0F293A] text-white font-bold text-sm">ابدأ التصفح في BAYTEO</button>
-      </div>`}else if(i===8){const l=e.listings.filter(a=>a.status==="approved");o=`
-      \x3C!-- Top Bar: BAYTEO + Country + Notifications + Profile -->
-      <div class="px-4 py-3 bg-white border-b border-slate-100 flex items-center justify-between sticky top-0 z-10">
-        <div class="flex items-center gap-2">
-          ${v("light",24)}
-          <span class="latin font-extrabold text-sm tracking-wider text-[#0F293A]">BAYTEO</span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" data-jump="2" class="px-2.5 py-1 rounded-full bg-[#E2ECEA] text-[#0F293A] text-[11px] font-bold">${t.flag} ${t.nameAr}</button>
-          <button type="button" data-action="notify" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-xs relative">🔔<span class="w-2 h-2 rounded-full bg-[#C66B4E] absolute top-1.5 right-1.5"></span></button>
-          <button type="button" data-jump="13" class="w-8 h-8 rounded-full bg-[#0F293A] text-white text-xs font-bold flex items-center justify-center">أ</button>
-        </div>
-      </div>
-      <div class="p-4 space-y-4 bg-[#F8FAFC]">
-        \x3C!-- Search Trigger -->
-        <button type="button" data-jump="10" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between text-xs text-slate-500">
-          <span>ابحث في عقارات ${t.featuredCity}...</span>
-          <span class="text-[#146B61] font-bold">بحث ⌕</span>
-        </button>
-
-        \x3C!-- Featured Banner -->
-        <div class="rounded-2xl bg-[#0F293A] p-4 text-white">
-          <div class="latin text-[11px] text-[#94D2C9] font-semibold">BAYTEO GLOBAL · ${t.currency}</div>
-          <div class="text-base font-bold mt-1">عقارات موثقة في ${t.nameAr}</div>
-          <button type="button" data-jump="9" class="mt-3 px-3.5 py-1.5 rounded-lg bg-[#146B61] text-white text-xs font-bold">تصفح الكل (${l.length})</button>
-        </div>
-
-        \x3C!-- Listings -->
-        <div class="space-y-3">
-          ${l.map(a=>h(a)).join("")}
-        </div>
-      </div>`+m(8)}else if(i===9){const l=e.listings.filter(a=>a.status==="approved"&&(e.propFilter==="all"||a.type===e.propFilter));o=f("العقارات")+`
-      <div class="p-4 space-y-3 bg-[#F8FAFC] min-h-[540px]">
-        <div class="flex gap-2">
-          ${[["all","الكل"],["sale","للبيع"],["rent","للإيجار"]].map(([a,u])=>`
-            <button type="button" data-pfilter="${a}" class="px-3.5 py-1.5 rounded-full text-xs font-bold border ${e.propFilter===a?"bg-[#0F293A] text-white border-[#0F293A]":"bg-white text-slate-700 border-slate-200"}">${u}</button>
-          `).join("")}
-        </div>
-        <div class="space-y-3">
-          ${l.map(a=>h(a)).join("")}
-        </div>
-      </div>`+m(9)}else if(i===10){const l=e.searchQuery.trim().toLowerCase(),a=e.listings.filter(u=>u.status==="approved"&&(!l||u.titleAr.includes(l)||u.titleEn.toLowerCase().includes(l))&&u.rooms>=e.roomFilter);o=f("البحث",!0)+`
-      <div class="p-4 space-y-3 bg-[#F8FAFC] min-h-[540px]">
-        <input id="inp-search" type="text" value="${e.searchQuery}" placeholder="اكتب اسم العقار (فيلا، شقة، تاون)..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#146B61] text-xs focus:outline-none">
-        <div class="flex gap-2">
-          ${[[0,"كل الغرف"],[3,"3+ غرف"],[4,"4+ غرف"]].map(([u,y])=>`
-            <button type="button" data-rfilter="${u}" class="px-3 py-1.5 rounded-lg text-xs font-bold ${e.roomFilter===u?"bg-[#146B61] text-white":"bg-white border border-slate-200 text-slate-700"}">${y}</button>
-          `).join("")}
-        </div>
-        <div class="text-xs font-bold text-slate-500">النتائج المطابقة: ${a.length}</div>
-        <div class="space-y-3">${a.map(u=>h(u)).join("")}</div>
-      </div>`+m(8)}else if(i===11){const l=e.listings.find(u=>u.id===e.selectedPropId)||e.listings[0],a=e.favorites.includes(l.id);o=f("تفاصيل العقار",!0)+`
-      <div class="p-4 space-y-4">
-        <div class="h-44 rounded-2xl p-4 flex flex-col justify-between text-white" style="background:${l.color}">
-          <div class="flex justify-between items-center">
-            <span class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold">${l.verified?"✓ موثق من BAYTEO":"قيد التوثيق"}</span>
-            <button type="button" data-fav="${l.id}" class="w-8 h-8 rounded-full bg-white text-sm flex items-center justify-center">${a?"❤️":"🤍"}</button>
-          </div>
-          <div class="text-xs opacity-80">${t.cities[0]}</div>
-        </div>
-        <div>
-          <div class="latin text-xl font-extrabold text-[#146B61]">${w(l.baseSar)}</div>
-          <h3 class="text-base font-bold text-[#0F293A] mt-1">${t.lang==="en"?l.titleEn:l.titleAr}</h3>
-          <div class="flex gap-3 mt-3 text-xs font-semibold text-slate-600">
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100">${l.area} م²</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100">${l.rooms} غرف</span>
-            <span class="px-2.5 py-1 rounded-lg bg-slate-100">${l.type==="sale"?"بيع":"إيجار"}</span>
-          </div>
-        </div>
-        <button type="button" data-book="${l.id}" class="w-full py-3.5 rounded-xl bg-[#146B61] text-white font-bold text-sm">حجز موعد معاينة</button>
-      </div>`}else if(i===12)o=f("إضافة إعلان")+`
-      <div class="p-4 space-y-3 bg-[#F8FAFC] min-h-[540px]">
-        <div class="p-4 rounded-xl border-2 border-dashed border-[#146B61] bg-white text-center text-xs font-bold text-[#146B61]">+ تم ربط صور العقار تلقائياً</div>
-        <input id="new-title" type="text" placeholder="عنوان العقار (مثال: شقة فاخرة)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs">
-        <div class="grid grid-cols-2 gap-2">
-          <input id="new-price" type="number" placeholder="السعر (SAR)" value="1200000" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs latin">
-          <select id="new-type" class="px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs">
-            <option value="sale">للبيع</option>
-            <option value="rent">للإيجار</option>
-          </select>
-        </div>
-        <input id="new-area" type="number" placeholder="المساحة م²" value="280" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs latin">
-        <button type="button" data-action="publish-listing" class="w-full py-3.5 rounded-xl bg-[#0F293A] text-white font-bold text-sm">نشر الإعلان على BAYTEO</button>
-      </div>`+m(12);else if(i===13)o=`
-      <div class="bg-[#0F293A] p-5 text-white">
-        <div class="flex justify-between items-center mb-4">
-          <span class="latin font-extrabold text-sm">BAYTEO</span>
-          <button type="button" data-jump="15" class="text-xs opacity-80">⚙ الإعدادات</button>
-        </div>
-        <div class="flex items-center gap-3">
-          <div class="w-12 h-12 rounded-full bg-[#146B61] flex items-center justify-center font-bold text-lg">أ</div>
-          <div>
-            <div class="font-bold text-sm">${e.userName}</div>
-            <div class="text-[11px] text-[#94D2C9]">${e.userRole} · ${e.activePlan}</div>
-          </div>
-        </div>
-      </div>
-      <div class="p-4 space-y-2.5 bg-[#F8FAFC] min-h-[470px]">
-        <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between text-xs font-bold">
-          <span>إعلاناتي النشطة</span><span class="text-[#146B61]">${e.listings.length}</span>
-        </div>
-        <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between text-xs font-bold">
-          <span>العقارات المحفوظة</span><span class="text-[#C66B4E]">${e.favorites.length}</span>
-        </div>
-        <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between text-xs font-bold">
-          <span>طلبات المعاينة</span><span class="text-[#0F293A]">${e.bookings.length}</span>
-        </div>
-        <button type="button" data-jump="14" class="w-full mt-2 py-3 rounded-xl bg-[#146B61] text-white text-xs font-bold">إدارة باقة الاشتراك</button>
-      </div>`+m(13);else if(i===14){const l=[{id:"Basic",name:"BAYTEO Basic",price:0,desc:"حتى 3 إعلانات محلية"},{id:"Pro",name:"BAYTEO Global Pro",price:199,desc:"نشر غير محدود + تمييز دولي"}];o=f("الاشتراكات",!0)+`
-      <div class="p-4 space-y-3 bg-[#F8FAFC] min-h-[540px]">
-        ${l.map(a=>`
-          <div class="p-4 rounded-2xl border-2 ${e.activePlan===a.id?"bg-[#0F293A] text-white border-[#0F293A]":"bg-white text-[#0F293A] border-slate-200"}">
-            <div class="latin font-extrabold text-base">${a.name}</div>
-            <div class="text-xs opacity-80 mt-1">${a.desc}</div>
-            <div class="latin text-lg font-extrabold mt-3">${a.price===0?"FREE":w(a.price)+" / mo"}</div>
-            <button type="button" data-plan="${a.id}" class="mt-3 w-full py-2 rounded-xl text-xs font-bold ${e.activePlan===a.id?"bg-[#146B61] text-white":"bg-slate-100 text-[#0F293A]"}">${e.activePlan===a.id?"الباقة النشطة ✓":"اختيار الباقة"}</button>
-          </div>
-        `).join("")}
-      </div>`+m(13)}else i===15&&(o=f("الإعدادات")+`
-      <div class="p-4 space-y-3 bg-[#F8FAFC] min-h-[540px]">
-        <button type="button" data-jump="2" class="w-full p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center text-xs font-bold">
-          <span>الدولة النشطة</span><span class="text-[#146B61]">${t.flag} ${t.nameAr}</span>
-        </button>
-        <div class="p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center text-xs font-bold">
-          <span>العملة المعتمدة</span><span class="latin text-[#0F293A]">${t.currency}</span>
-        </div>
-        <button type="button" data-action="toggle-notif" class="w-full p-3.5 rounded-xl bg-white border border-slate-200 flex justify-between items-center text-xs font-bold">
-          <span>تنبيهات العقارات</span><span class="px-2.5 py-0.5 rounded-full ${e.notificationsOn?"bg-[#146B61] text-white":"bg-slate-200 text-slate-600"}">${e.notificationsOn?"مفعّل":"متوقف"}</span>
-        </button>
-      </div>`+m(15));r.innerHTML=o}function h(t){const n=b[e.country],s=e.favorites.includes(t.id);return`
-    <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
-      <div class="h-24 p-3 flex justify-between items-start text-white" style="background:${t.color}">
-        <span class="px-2 py-0.5 rounded-md bg-white/20 text-[10px] font-bold">${t.type==="sale"?"للبيع":"للإيجار"}</span>
-        <button type="button" data-fav="${t.id}" class="w-7 h-7 rounded-full bg-white text-xs flex items-center justify-center">${s?"❤️":"🤍"}</button>
-      </div>
-      <div class="p-3">
-        <div class="flex justify-between items-center">
-          <span class="latin font-extrabold text-sm text-[#146B61]">${w(t.baseSar)}</span>
-          <span class="text-[10px] text-slate-500">${t.area} م² · ${t.rooms} غرف</span>
-        </div>
-        <div class="text-xs font-bold text-[#0F293A] mt-1">${n.lang==="en"?t.titleEn:t.titleAr}</div>
-        <button type="button" data-open-prop="${t.id}" class="mt-2.5 w-full py-1.5 rounded-lg bg-slate-100 hover:bg-[#E2ECEA] text-[#0F293A] text-[11px] font-bold">عرض التفاصيل</button>
-      </div>
-    </div>`}function V(){const t=b[e.country],n=e.listings.filter(s=>s.status==="approved");document.getElementById("web-stage").innerHTML=`
-    <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between text-xs text-slate-500 latin">
-      <span>● ● ●</span>
-      <span class="bg-white px-4 py-1 rounded-md border border-slate-200 font-semibold text-[#0F293A]">https://bayteo.com/${t.code.toLowerCase()}</span>
-      <span>16. Web Version</span>
-    </div>
-    <div class="px-8 py-4 border-b border-slate-100 flex items-center justify-between bg-white">
-      <div class="flex items-center gap-3">
-        ${v("light",30)}
-        <span class="latin font-extrabold text-xl tracking-wider text-[#0F293A]">BAYTEO</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <span class="px-3 py-1.5 rounded-full bg-[#E2ECEA] text-xs font-bold text-[#0F293A]">${t.flag} ${t.nameAr} (${t.currency})</span>
-        <button type="button" data-jump="12" class="px-4 py-2 rounded-xl bg-[#146B61] text-white text-xs font-bold">+ أضف عقارك</button>
-      </div>
-    </div>
-    <div class="p-8 bg-[#F8FAFC]">
-      <div class="rounded-2xl bg-[#0F293A] p-8 text-white mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div>
-          <div class="latin text-2xl font-extrabold">Find your place in the world.</div>
-          <p class="text-sm text-[#DCE6EE] mt-1">استكشف أفضل العقارات الموثقة في ${t.nameAr} بعملة ${t.currency}</p>
-        </div>
-        <button type="button" data-jump="10" class="px-6 py-3 rounded-xl bg-[#146B61] text-white font-bold text-sm">ابحث في ${t.featuredCity}</button>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        ${n.map(s=>h(s)).join("")}
-      </div>
-    </div>`}function W(){const t=b[e.country];if(!e.admin){document.getElementById("admin-stage").innerHTML=`
-      <div class="min-h-[540px] bg-[#0F293A] flex items-center justify-center p-6">
-        <div class="bg-white rounded-2xl p-8 w-full max-w-sm">
-          <div class="flex items-center gap-2.5 mb-6">${v("light",30)}<div><div class="latin font-extrabold text-lg tracking-wider text-[#0F293A]">BAYTEO</div><div class="text-[11px] text-slate-500">17. لوحة الإدارة</div></div></div>
-          <label class="block text-xs font-bold text-[#0F293A] mb-1">البريد الإلكتروني</label>
-          <input id="adm-email" type="email" dir="ltr" class="w-full mb-3 px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          <label class="block text-xs font-bold text-[#0F293A] mb-1">كلمة المرور</label>
-          <input id="adm-pass" type="password" dir="ltr" class="w-full mb-4 px-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
-          <button type="button" data-action="admin-login" class="w-full py-3 rounded-xl bg-[#146B61] text-white font-bold text-sm">دخول</button>
-        </div>
-      </div>`;return}const n=e.listings.filter(s=>s.status==="pending").length;document.getElementById("admin-stage").innerHTML=`
-    <div class="grid grid-cols-1 md:grid-cols-12 min-h-[540px]">
-      <aside class="md:col-span-3 bg-[#0F293A] text-white p-6 flex flex-col justify-between">
-        <div>
-          <div class="flex items-center gap-2.5 mb-8">
-            ${v("dark",28)}
-            <div>
-              <div class="latin font-extrabold text-base tracking-wider">BAYTEO</div>
-              <div class="text-[11px] text-[#94D2C9]">17. لوحة الإدارة</div>
-            </div>
-          </div>
-          <div class="space-y-2 text-xs font-semibold">
-            <div class="px-3.5 py-2.5 rounded-xl bg-[#146B61]">نظرة عامة ومراجعة العقارات</div>
-            <div class="px-3.5 py-2.5 rounded-xl text-slate-300">الأسواق العالمية (4 دول)</div>
-            <div class="px-3.5 py-2.5 rounded-xl text-slate-300">إدارة الاشتراكات (${e.activePlan})</div>
-          </div>
-        </div>
-        <div><div class="text-[11px] text-slate-400">السوق المعاين: ${t.flag} ${t.nameAr}</div><button type="button" data-action="admin-logout" class="mt-3 text-[11px] text-[#94D2C9] underline">تسجيل الخروج</button></div>
-      </aside>
-      <div class="md:col-span-9 p-6 bg-[#F8FAFC]">
-        <div class="grid grid-cols-3 gap-4 mb-6">
-          <div class="bg-white p-4 rounded-xl border border-slate-200">
-            <div class="text-xs text-slate-500">إجمالي الإعلانات</div>
-            <div class="latin text-2xl font-extrabold text-[#0F293A] mt-1">${e.listings.length}</div>
-          </div>
-          <div class="bg-white p-4 rounded-xl border border-slate-200">
-            <div class="text-xs text-slate-500">إعلانات معتمدة</div>
-            <div class="latin text-2xl font-extrabold text-[#146B61] mt-1">${e.listings.filter(s=>s.status==="approved").length}</div>
-          </div>
-          <div class="bg-white p-4 rounded-xl border border-slate-200">
-            <div class="text-xs text-slate-500">قيد المراجعة</div>
-            <div class="latin text-2xl font-extrabold text-[#B45309] mt-1">${n}</div>
-          </div>
-        </div>
-        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
-          <div class="px-4 py-3 border-b border-slate-200 font-bold text-sm text-[#0F293A]">جدول مراجعة العقارات المباشر</div>
-          <div class="divide-y divide-slate-100">
-            ${e.listings.map(s=>`
-              <div class="p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div>
-                  <div class="font-bold text-[#0F293A]">${s.titleAr}</div>
-                  <div class="latin text-slate-500 mt-0.5">${w(s.baseSar)} · ${s.area} m²</div>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-full font-bold ${s.status==="approved"?"bg-green-100 text-green-800":"bg-amber-100 text-amber-800"}">${s.status==="approved"?"معتمد":"قيد المراجعة"}</span>
-                  ${s.status!=="approved"?`<button type="button" data-approve="${s.id}" class="px-3 py-1 rounded-lg bg-[#146B61] text-white font-bold">اعتماد</button>`:`<button type="button" data-unapprove="${s.id}" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">تعليق</button>`}
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      </div>
-    </div>`}function c(){e.mode="admin",e.screen=17,z();const t=document.getElementById("mobile-stage"),n=document.getElementById("web-stage"),s=document.getElementById("admin-stage");t.classList.toggle("hidden",e.mode!=="mobile"),n.classList.toggle("hidden",e.mode!=="web"),s.classList.toggle("hidden",e.mode!=="admin"),e.mode==="mobile"?P():e.mode==="web"?V():W()}document.addEventListener("click",t=>{const n=t.target.closest("[data-jump]");if(n){g(Number(n.dataset.jump));return}const s=t.target.closest(".mode-btn");if(s){Q(s.dataset.mode);return}const r=t.target.closest("[data-select-country]");if(r){e.country=r.dataset.selectCountry,e.selectedCityIdx=0,p(`تم تغيير السوق إلى ${b[e.country].nameAr} (${b[e.country].currency})`),c();return}const i=t.target.closest("[data-role]");if(i){e.userRole=i.dataset.role,c();return}const o=t.target.closest("[data-city]");if(o){e.selectedCityIdx=Number(o.dataset.city),c();return}const l=t.target.closest("[data-pref]");if(l){const d=l.dataset.pref;e.prefs=e.prefs.includes(d)?e.prefs.filter(x=>x!==d):[...e.prefs,d],c();return}const a=t.target.closest("[data-pfilter]");if(a){e.propFilter=a.dataset.pfilter,c();return}const u=t.target.closest("[data-rfilter]");if(u){e.roomFilter=Number(u.dataset.rfilter),c();return}const y=t.target.closest("[data-fav]");if(y){const d=y.dataset.fav;e.favorites=e.favorites.includes(d)?e.favorites.filter(x=>x!==d):[...e.favorites,d];try{localStorage.setItem("bayteo_favs",JSON.stringify(e.favorites))}catch{}p(e.favorites.includes(d)?"تمت الإضافة إلى المفضلة":"تمت الإزالة من المفضلة"),c();return}const E=t.target.closest("[data-open-prop]");if(E){e.selectedPropId=E.dataset.openProp,g(11);return}const B=t.target.closest("[data-book]");if(B){e.bookings.push(B.dataset.book),H(B.dataset.book,e.phone,e.country).catch(()=>{}),p("تم إرسال طلب المعاينة بنجاح عبر BAYTEO"),c();return}const j=t.target.closest("[data-plan]");if(j){e.activePlan=j.dataset.plan,p(`تم تفعيل باقة BAYTEO ${e.activePlan}`),c();return}const C=t.target.closest("[data-approve]");if(C){const d=e.listings.find(x=>x.id===C.dataset.approve);d&&(d.status="approved",d.verified=!0,S(d.id,"approved").catch(()=>p("تعذر الحفظ"))),p("تم اعتماد الإعلان ونشره عالمياً"),c();return}const k=t.target.closest("[data-unapprove]");if(k){const d=e.listings.find(x=>x.id===k.dataset.unapprove);d&&(d.status="pending",S(d.id,"pending").catch(()=>p("تعذر الحفظ"))),p("تم تحويل الإعلان للمراجعة"),c();return}const O=t.target.closest("[data-action]");if(O){const d=O.dataset.action;if(d==="back")g(Math.max(1,e.screen-1));else if(d==="resend-otp")p("تمت إعادة إرسال رمز التحقق (4829)");else if(d==="notify")p("لديك 3 عروض عقارية جديدة في "+b[e.country].featuredCity);else if(d==="toggle-notif")e.notificationsOn=!e.notificationsOn,c();else if(d==="publish-listing"){const x=document.getElementById("new-title").value.trim()||"عقار جديد مميز",N=Number(document.getElementById("new-price").value)||12e5,Y=document.getElementById("new-type").value,_=Number(document.getElementById("new-area").value)||280;U({titleAr:x,titleEn:x,type:Y,rooms:4,area:_,baseSar:N,color:"#146B61"}).then(()=>p("تم إرسال إعلانك للمراجعة وسيظهر بعد اعتماد الإدارة")).catch(()=>p("تعذر إرسال الإعلان، حاول مرة أخرى")),g(9)}else d==="admin-login"?J(document.getElementById("adm-email").value.trim(),document.getElementById("adm-pass").value).then(async x=>{e.admin=x,e.listings=await L(),c()}).catch(()=>p("بيانات الدخول غير صحيحة")):d==="admin-logout"&&(G(),e.admin=null,c())}});document.addEventListener("input",t=>{t.target.id==="inp-phone"&&(e.phone=t.target.value),t.target.id==="inp-name"&&(e.userName=t.target.value),t.target.id==="inp-email"&&(e.userEmail=t.target.value),t.target.id==="inp-search"&&(e.searchQuery=t.target.value,P(),document.getElementById("inp-search").focus())});document.getElementById("global-country").addEventListener("change",t=>{e.country=t.target.value,e.selectedCityIdx=0,p(`تم تبديل السوق إلى ${b[e.country].nameAr} (${b[e.country].currency})`),c()});document.getElementById("btn-prev-screen").addEventListener("click",()=>g(Math.max(1,e.screen-1)));document.getElementById("btn-next-screen").addEventListener("click",()=>g(Math.min(17,e.screen+1)));document.body.classList.add("product-"+q);(function(){new URLSearchParams(location.hash.slice(1));{const n=K();n&&(e.admin=n.email)}c(),L().then(n=>{e.listings=n,!e.selectedPropId&&n[0]&&(e.selectedPropId=n[0].id),c()}).catch(()=>p("تعذر الاتصال بالخادم"))})();</script>
-  <style rel="stylesheet" crossorigin>*,:before,:after{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x: 0;--tw-border-spacing-y: 0;--tw-translate-x: 0;--tw-translate-y: 0;--tw-rotate: 0;--tw-skew-x: 0;--tw-skew-y: 0;--tw-scale-x: 1;--tw-scale-y: 1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness: proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width: 0px;--tw-ring-offset-color: #fff;--tw-ring-color: rgb(59 130 246 / .5);--tw-ring-offset-shadow: 0 0 #0000;--tw-ring-shadow: 0 0 #0000;--tw-shadow: 0 0 #0000;--tw-shadow-colored: 0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,:before,:after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}:before,:after{--tw-content: ""}html,:host{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,"Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}ol,ul,menu{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}button,[role=button]{cursor:pointer}:disabled{cursor:default}img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.right-1\.5{right:.375rem}.top-0{top:0}.top-1\.5{top:.375rem}.z-10{z-index:10}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-2{height:.5rem}.h-24{height:6rem}.h-36{height:9rem}.h-44{height:11rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-\[470px\]{min-height:470px}.min-h-\[540px\]{min-height:540px}.min-h-\[590px\]{min-height:590px}.min-h-full{min-height:100%}.min-h-screen{min-height:100vh}.w-1\/3{width:33.333333%}.w-12{width:3rem}.w-2{width:.5rem}.w-2\/3{width:66.666667%}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x: -50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-0\.5{gap:.125rem}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem * var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem * var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem * var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem * var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse: 0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse: 0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity: 1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-4{border-width:4px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#0F293A\]{--tw-border-opacity: 1;border-color:rgb(15 41 58 / var(--tw-border-opacity, 1))}.border-\[\#146B61\]{--tw-border-opacity: 1;border-color:rgb(20 107 97 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity: 1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity: 1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:#e2e8f0b3}.border-slate-300{--tw-border-opacity: 1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity: 1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-\[\#0F293A\]{--tw-bg-opacity: 1;background-color:rgb(15 41 58 / var(--tw-bg-opacity, 1))}.bg-\[\#146B61\]{--tw-bg-opacity: 1;background-color:rgb(20 107 97 / var(--tw-bg-opacity, 1))}.bg-\[\#C66B4E\]{--tw-bg-opacity: 1;background-color:rgb(198 107 78 / var(--tw-bg-opacity, 1))}.bg-\[\#E2ECEA\]{--tw-bg-opacity: 1;background-color:rgb(226 236 234 / var(--tw-bg-opacity, 1))}.bg-\[\#E2ECEA\]\/40{background-color:#e2ecea66}.bg-\[\#F8FAFC\]{--tw-bg-opacity: 1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-amber-100{--tw-bg-opacity: 1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-green-100{--tw-bg-opacity: 1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity: 1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity: 1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity: 1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity: 1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:#fff3}.p-1{padding:.25rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1\.5{padding-bottom:.375rem}.pb-2\.5{padding-bottom:.625rem}.pb-3{padding-bottom:.75rem}.pb-5{padding-bottom:1.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#0B151E\]{--tw-text-opacity: 1;color:rgb(11 21 30 / var(--tw-text-opacity, 1))}.text-\[\#0F293A\]{--tw-text-opacity: 1;color:rgb(15 41 58 / var(--tw-text-opacity, 1))}.text-\[\#146B61\]{--tw-text-opacity: 1;color:rgb(20 107 97 / var(--tw-text-opacity, 1))}.text-\[\#94D2C9\]{--tw-text-opacity: 1;color:rgb(148 210 201 / var(--tw-text-opacity, 1))}.text-\[\#B45309\]{--tw-text-opacity: 1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-\[\#C66B4E\]{--tw-text-opacity: 1;color:rgb(198 107 78 / var(--tw-text-opacity, 1))}.text-\[\#DCE6EE\]{--tw-text-opacity: 1;color:rgb(220 230 238 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity: 1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-green-800{--tw-text-opacity: 1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity: 1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity: 1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity: 1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity: 1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity: 1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity: 1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.underline{text-decoration-line:underline}.opacity-60{opacity:.6}.opacity-80{opacity:.8}.shadow-lg{--tw-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);--tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-md{--tw-shadow: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);--tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-sm{--tw-shadow: 0 1px 2px 0 rgb(0 0 0 / .05);--tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);--tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000),var(--tw-ring-shadow, 0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}:root{--navy: #0F293A;--jade: #146B61;--jade-light: #E2ECEA;--terra: #C66B4E;--paper: #F8FAFC;--ink: #0B151E;--mute: #475569}body{font-family:IBM Plex Sans Arabic,Plus Jakarta Sans,system-ui,sans-serif;background:#eef2f6;color:var(--ink)}.latin{font-family:Plus Jakarta Sans,sans-serif;direction:ltr;unicode-bidi:embed}.phone-shell{width:100%;max-width:390px;height:760px;background:#fff;border-radius:38px;border:8px solid #0B151E;box-shadow:0 25px 60px -15px #0f293a40;overflow:hidden;display:flex;flex-direction:column;position:relative}.phone-scroll{flex:1;overflow-y:auto;scrollbar-width:thin}.screen-pill-active{background:var(--navy);color:#fff;border-color:var(--navy)}.no-scrollbar::-webkit-scrollbar{display:none}body.product-app>header,body.product-web>header,body.product-admin>header,body.product-app aside.max-w-md{display:none}body.product-app main{padding:0;max-width:none}body.product-app #mobile-stage{gap:0}@media (max-width: 640px){body.product-app .phone-shell{max-width:none;height:100dvh;border:0;border-radius:0;box-shadow:none}}@media (min-width: 641px){body.product-app main{padding-top:24px}}body.product-web main,body.product-admin main{max-width:none;padding:0}body.product-web #web-stage,body.product-admin #admin-stage{border-radius:0;border:0;box-shadow:none}.hover\:border-\[\#146B61\]:hover{--tw-border-opacity: 1;border-color:rgb(20 107 97 / var(--tw-border-opacity, 1))}.hover\:border-slate-300:hover{--tw-border-opacity: 1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.hover\:bg-\[\#E2ECEA\]:hover{--tw-bg-opacity: 1;background-color:rgb(226 236 234 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50:hover{--tw-bg-opacity: 1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity: 1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:opacity-90:hover{opacity:.9}.hover\:opacity-95:hover{opacity:.95}.focus\:border-\[\#146B61\]:focus{--tw-border-opacity: 1;border-color:rgb(20 107 97 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 768px){.md\:col-span-3{grid-column:span 3 / span 3}.md\:col-span-9{grid-column:span 9 / span 9}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.md\:flex-row{flex-direction:row}}@media (min-width: 1024px){.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}}</style>
-</head>
-<body class="min-h-screen flex flex-col">
-
-<!-- TOP PROTOTYPE CONTROL BAR -->
-<header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-    <!-- Brand -->
-    <div class="flex items-center gap-3">
-      <svg viewBox="0 0 76 72" class="w-9 h-9 shrink-0" aria-hidden="true">
-        <rect x="4" y="10" width="14" height="54" rx="3" fill="#0F293A"/>
-        <rect x="58" y="10" width="14" height="54" rx="3" fill="#0F293A"/>
-        <path d="M4 27 L38 3 L72 27 L72 42 L38 18 L4 42 Z" fill="#146B61"/>
-        <rect x="18" y="39" width="40" height="12" rx="2" fill="#0F293A"/>
-        <circle cx="38" cy="24" r="4.5" fill="#C66B4E"/>
-      </svg>
-      <div>
-        <div class="latin font-extrabold text-lg tracking-wider text-[#0F293A] leading-none">BAYTEO</div>
-        <div class="text-xs text-slate-500 mt-0.5" id="proto-subtitle">النموذج التفاعلي الموحد · 17 شاشة</div>
-      </div>
-    </div>
-
-    <!-- Mode Switcher -->
-    <div class="flex items-center bg-slate-100 p-1 rounded-xl gap-1">
-      <button type="button" data-mode="mobile" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-[#0F293A] text-white">تطبيق الجوال (1–15)</button>
-      <button type="button" data-mode="web" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-white">الموقع الإلكتروني (16)</button>
-      <button type="button" data-mode="admin" class="mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-white">لوحة الإدارة (17)</button>
-    </div>
-
-    <!-- Global Market / Currency Switcher -->
-    <div class="flex items-center gap-2">
-      <label for="global-country" class="text-xs font-semibold text-slate-600">السوق النشط:</label>
-      <select id="global-country" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 text-[#0F293A]">
-        <option value="SA">🇸🇦 السعودية (SAR · AR)</option>
-        <option value="AE">🇦🇪 الإمارات (AED · AR)</option>
-        <option value="UK">🇬🇧 المملكة المتحدة (GBP · EN)</option>
-        <option value="US">🇺🇸 الولايات المتحدة (USD · EN)</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- 17-Screen Quick Jump Bar -->
-  <div class="max-w-7xl mx-auto px-4 pb-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="screen-nav"></div>
-</header>
-
-<!-- MAIN WORKSPACE -->
-<main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 flex flex-col items-center justify-start">
-
-  <!-- MOBILE SIMULATOR CONTAINER (Screens 1-15) -->
-  <div id="mobile-stage" class="w-full flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8">
-    <!-- Phone Frame -->
-    <div class="phone-shell" id="phone-shell">
-      <!-- Dynamic Status Bar -->
-      <div id="phone-statusbar" class="px-6 pt-3 pb-1.5 flex items-center justify-between text-[11px] font-semibold latin shrink-0">
-        <span>9:41</span>
-        <span class="tracking-wide opacity-80">BAYTEO</span>
-        <span>5G · 100%</span>
-      </div>
-      <!-- Active Screen Content -->
-      <div id="mobile-screen-body" class="phone-scroll"></div>
-    </div>
-
-    <!-- Side Inspector: Current Screen Specs & Interactive Guide -->
-    <aside class="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-        <div>
-          <span class="text-xs font-bold text-[#146B61]" id="spec-step-badge">الشاشة 1 من 17</span>
-          <h2 class="text-lg font-bold text-[#0F293A] mt-0.5" id="spec-title">شاشة البداية</h2>
-        </div>
-        <div class="flex gap-1.5">
-          <button type="button" id="btn-prev-screen" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-50">السابق</button>
-          <button type="button" id="btn-next-screen" class="px-2.5 py-1 rounded-lg bg-[#146B61] text-white text-xs font-semibold hover:opacity-90">التالي</button>
-        </div>
-      </div>
-      <p class="text-sm text-slate-600 leading-relaxed mb-4" id="spec-desc"></p>
-      <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/70 space-y-2 text-xs">
-        <div class="flex justify-between"><span class="text-slate-500">الشعار المعتمد:</span><span class="font-semibold text-[#0F293A]" id="spec-logo-rule"></span></div>
-        <div class="flex justify-between"><span class="text-slate-500">الدولة والعملة:</span><span class="font-semibold text-[#146B61]" id="spec-locale-rule"></span></div>
-        <div class="flex justify-between"><span class="text-slate-500">الهوية العالمية:</span><span class="font-semibold text-slate-700">موحدة (تتغير اللغة والعملة فقط)</span></div>
-      </div>
-    </aside>
-  </div>
-
-  <!-- WEB VERSION CONTAINER (Screen 16) -->
-  <div id="web-stage" class="hidden w-full bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden"></div>
-
-  <!-- ADMIN DASHBOARD CONTAINER (Screen 17) -->
-  <div id="admin-stage" class="hidden w-full bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden"></div>
-
-</main>
-
-<!-- IN-PAGE TOAST / MODAL -->
-<div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-[#0F293A] text-white px-5 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-3">
-  <span id="toast-msg"></span>
-</div>
-
-</body>
-</html>
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAYTEO OS | الإدارة</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B3D3A'/%3E%3Cpath d='M12 32 32 14l20 18v18H38V38H26v12H12z' fill='%23F4B740'/%3E%3C/svg%3E">
+<style>
+:root{--g:#0B3D3A;--g2:#14635e;--gold:#F4B740;--bg:#f3f1ec;--ink:#10201f;--mut:#6a7775;--line:#e6e2d9;--red:#c0392b}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button{font:inherit;cursor:pointer}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#0B3D3A,#14635e)}
+.lc{background:#fff;border-radius:24px;padding:32px;width:100%;max-width:400px}
+.lc h1{color:var(--g);font-size:26px}.lc p{color:var(--mut);margin:6px 0 18px}
+input.f,select.f{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;margin-top:10px;background:#fff}
+.btn{border:0;border-radius:12px;height:44px;padding:0 18px;font-weight:700}
+.p{background:var(--g);color:#fff}.y{background:var(--gold);color:#2a1d00}.w{background:#fff;border:1px solid var(--line)}.d{background:#fdecea;color:var(--red)}
+.sm{height:34px;padding:0 12px;font-size:13px}
+#shell{display:none;min-height:100vh}
+aside{position:fixed;inset-block:0;inset-inline-start:0;width:240px;background:var(--g);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:6px;z-index:30;transition:.25s}
+.logo{font-weight:800;font-size:22px;padding:4px 10px 18px;display:flex;align-items:center;gap:10px}
+.logo small{display:block;font-size:11px;font-weight:500;opacity:.6}
+aside a{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;color:#d6e6e3;cursor:pointer;font-size:15px}
+aside a.on,aside a:hover{background:rgba(255,255,255,.12);color:#fff}
+aside .sp{flex:1}
+.main{margin-inline-start:240px;padding:0 0 40px}
+.bar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:10}
+.bar h2{font-size:20px}
+#mb{display:none;background:none;border:0;font-size:24px}
+.pg{padding:24px;max-width:1300px;margin:0 auto}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.k{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.k span{color:var(--mut);font-size:13px}.k b{display:block;font-size:30px;margin-top:6px;color:var(--g)}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}
+.cd{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.cd h3{font-size:16px;margin-bottom:12px}
+.tb{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:start;color:var(--mut);font-weight:600;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bg{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.ok{background:#e3f4ea;color:#17703f}.pd{background:#fff1d6;color:#8a5a00}
+.tl{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}.tl .f{margin:0;max-width:260px}
+.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(-50%);background:#10201f;color:#fff;padding:12px 20px;border-radius:12px;display:none;z-index:99}
+@media(max-width:900px){aside{transform:translateX(100%)}[dir=ltr] aside{transform:translateX(-100%)}aside.open{transform:none!important}.main{margin-inline-start:0}#mb{display:block}.two{grid-template-columns:1fr}.pg{padding:14px}}
+</style></head><body>
+<div id="login"><form class="lc" id="lf"><h1>BAYTEO OS</h1><p>تسجيل دخول الإدارة</p><input class="f" id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="username" required><input class="f" id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password" required><button class="btn p" style="width:100%;margin-top:16px" id="lb">دخول</button><p id="le" style="color:var(--red);margin:10px 0 0"></p></form></div>
+<div id="shell">
+<aside id="sd"><div class="logo"><svg width="30" height="30" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#14635e"/><path d="M12 32 32 14l20 18v18H38V38H26v12H12z" fill="#F4B740"/></svg><div>BAYTEO<small>OS</small></div></div>
+<a data-p="dash">📊 لوحة التحكم</a><a data-p="lst">🏠 العقارات</a><a data-p="bk">📅 الحجوزات والعملاء</a><a data-p="rep">📈 التقارير</a><div class="sp"></div><a id="lo">↩ تسجيل الخروج</a></aside>
+<div class="main"><div class="bar"><div style="display:flex;gap:10px;align-items:center"><button id="mb">☰</button><h2 id="ttl"></h2></div><div style="color:var(--mut);font-size:13px" id="who"></div></div><div class="pg" id="pg"></div></div></div>
+<div class="toast" id="ts"></div>
+<script>
+const SB='https://mcodbcxqdpyryeepbknw.supabase.co',KEY='sb_publishable_eGHtld2jG9FkJmvuL9_H2g_PLFuGKsq',SK='bayteo_admin_session';
+const $=i=>document.getElementById(i);let S=null,LS=[],BK=[],page='dash',qf='',sf='all';
+const sess=()=>{try{const s=JSON.parse(localStorage.getItem(SK)||'null');return s&&s.exp>Date.now()?s:null}catch{return null}};
+const hd=()=>({apikey:KEY,'Content-Type':'application/json',Authorization:'Bearer '+S.access_token});
+async function api(p,o={}){const r=await fetch(SB+p,{...o,headers:{...hd(),...(o.headers||{})}});if(r.status===401){logout();throw 0}if(!r.ok)throw new Error(await r.text());return r.status===204?null:r.json().catch(()=>null)}
+function toast(s){const e=$('ts');e.textContent=s;e.style.display='block';setTimeout(()=>e.style.display='none',2500)}
+function logout(){localStorage.removeItem(SK);location.reload()}
+$('lf').onsubmit=async e=>{e.preventDefault();$('lb').disabled=true;$('le').textContent='';try{const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})});if(!r.ok)throw 0;const j=await r.json();localStorage.setItem(SK,JSON.stringify({access_token:j.access_token,refresh_token:j.refresh_token,email:j.user?.email,exp:Date.now()+(j.expires_in-60)*1000}));start()}catch{$('le').textContent='بيانات الدخول غير صحيحة';$('lb').disabled=false}};
+$('lo').onclick=logout;$('mb').onclick=()=>$('sd').classList.toggle('open');
+document.querySelectorAll('aside a[data-p]').forEach(a=>a.onclick=()=>{page=a.dataset.p;$('sd').classList.remove('open');draw()});
+async function load(){[LS,BK]=await Promise.all([api('/rest/v1/listings?select=*&order=created_at.desc'),api('/rest/v1/bookings?select=*&order=created_at.desc')])}
+async function start(){S=sess();if(!S)return;$('login').style.display='none';$('shell').style.display='block';$('who').textContent=S.email;try{await load()}catch(e){}draw()}
+const sar=v=>Math.round(v).toLocaleString('en-US')+' ر.س';
+const T={dash:'لوحة التحكم',lst:'العقارات',bk:'الحجوزات والعملاء',rep:'التقارير'};
+const lname=id=>(LS.find(l=>l.id===id)||{}).title_ar||'-';
+function draw(){document.querySelectorAll('aside a[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p===page));$('ttl').textContent=T[page];const p=$('pg');
+if(page==='dash'){const ap=LS.filter(l=>l.status==='approved'),pe=LS.filter(l=>l.status!=='approved');const val=ap.reduce((a,l)=>a+Number(l.base_sar),0);
+const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const k=d.toISOString().slice(0,10);return{k,n:BK.filter(b=>(b.created_at||'').slice(0,10)===k).length}});const mx=Math.max(1,...days.map(d=>d.n));
+const bars=days.map((d,i)=>`<rect x="${i*40+6}" y="${130-d.n/mx*110}" width="28" height="${d.n/mx*110}" rx="6" fill="#14635e"/><text x="${i*40+20}" y="148" font-size="10" text-anchor="middle" fill="#6a7775">${d.k.slice(8)}</text>${d.n?`<text x="${i*40+20}" y="${124-d.n/mx*110}" font-size="11" text-anchor="middle">${d.n}</text>`:''}`).join('');
+p.innerHTML=`<div class="kp"><div class="k"><span>إجمالي العقارات</span><b>${LS.length}</b></div><div class="k"><span>معتمدة</span><b>${ap.length}</b></div><div class="k"><span>بانتظار المراجعة</span><b style="color:#b27400">${pe.length}</b></div><div class="k"><span>الحجوزات</span><b>${BK.length}</b></div><div class="k"><span>قيمة العقارات المعتمدة</span><b style="font-size:22px">${sar(val)}</b></div></div>
+<div class="two"><div class="cd"><h3>الحجوزات آخر 14 يوم</h3><svg viewBox="0 0 560 155" style="width:100%">${bars}</svg></div><div class="cd"><h3>بانتظار الاعتماد</h3>${pe.length?pe.map(l=>`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span>${l.title_ar}</span><button class="btn p sm" data-ap="${l.id}">اعتماد</button></div>`).join(''):'<p style="color:var(--mut)">لا يوجد</p>'}</div></div>
+<div class="cd" style="margin-top:16px"><h3>آخر الحجوزات</h3>${bkTable(BK.slice(0,6))}</div>`}
+else if(page==='lst'){const a=LS.filter(l=>(sf==='all'||(sf==='ok'?l.status==='approved':l.status!=='approved'))&&(!qf||(l.title_ar+l.title_en).toLowerCase().includes(qf)));
+p.innerHTML=`<div class="tl"><input class="f" id="qs" placeholder="بحث" value="${qf}"><select class="f" id="ss"><option value="all">الكل</option><option value="ok"${sf==='ok'?' selected':''}>معتمد</option><option value="pd"${sf==='pd'?' selected':''}>بانتظار</option></select></div><div class="cd tb"><table><tr><th>العقار</th><th>النوع</th><th>غرف</th><th>مساحة</th><th>السعر</th><th>الحالة</th><th></th></tr>${a.map(l=>`<tr><td><b>${l.title_ar}</b></td><td>${l.type==='rent'?'إيجار':'بيع'}</td><td>${l.rooms}</td><td>${l.area} م²</td><td>${sar(l.base_sar)}</td><td><span class="bg ${l.status==='approved'?'ok':'pd'}">${l.status==='approved'?'معتمد':'بانتظار'}</span></td><td>${l.status==='approved'?`<button class="btn w sm" data-un="${l.id}">إيقاف</button>`:`<button class="btn p sm" data-ap="${l.id}">اعتماد</button>`} <button class="btn d sm" data-del="${l.id}">حذف</button></td></tr>`).join('')||'<tr><td colspan=7>لا نتائج</td></tr>'}</table></div>`;
+$('qs').oninput=e=>{qf=e.target.value.toLowerCase();draw();$('qs').focus()};$('ss').onchange=e=>{sf=e.target.value;draw()}}
+else if(page==='bk'){p.innerHTML=`<div class="tl"><button class="btn y sm" id="csv">تصدير CSV</button></div><div class="cd">${bkTable(BK)}</div>`;$('csv').onclick=()=>csv()}
+else{const by=c=>BK.filter(b=>b.country===c).length;const rent=LS.filter(l=>l.type==='rent').length;
+p.innerHTML=`<div class="kp"><div class="k"><span>إيجار</span><b>${rent}</b></div><div class="k"><span>بيع</span><b>${LS.length-rent}</b></div><div class="k"><span>معدل الاعتماد</span><b>${LS.length?Math.round(LS.filter(l=>l.status==='approved').length/LS.length*100):0}%</b></div><div class="k"><span>حجز لكل عقار</span><b>${LS.length?(BK.length/LS.length).toFixed(1):0}</b></div></div><div class="cd" style="margin-top:16px"><h3>الحجوزات حسب الدولة</h3>${['SA','AE','EG','TR'].map(c=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${{SA:'السعودية',AE:'الإمارات',EG:'مصر',TR:'تركيا'}[c]}</span><b>${by(c)}</b></div>`).join('')}<div style="margin-top:14px"><button class="btn y sm" id="csv">تصدير الحجوزات CSV</button></div></div>`;$('csv').onclick=csv}}
+function bkTable(a){return `<div class="tb"><table><tr><th>التاريخ</th><th>العقار</th><th>الجوال</th><th>الدولة</th><th></th></tr>${a.map(b=>`<tr><td>${(b.created_at||'').slice(0,16).replace('T',' ')}</td><td>${lname(b.listing_id)}</td><td dir="ltr">${b.phone||''}</td><td>${b.country||''}</td><td><a class="btn w sm" style="display:inline-grid;place-items:center" href="tel:${encodeURIComponent(b.phone||'')}">اتصال</a> <a class="btn p sm" style="display:inline-grid;place-items:center" target="_blank" rel="noopener" href="https://wa.me/${(b.phone||'').replace(/\D/g,'')}">واتساب</a></td></tr>`).join('')||'<tr><td colspan=5>لا توجد حجوزات</td></tr>'}</table></div>`}
+function csv(){const rows=[['date','listing','phone','country'],...BK.map(b=>[b.created_at,lname(b.listing_id),b.phone,b.country])];const t=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='bayteo-bookings.csv';a.click()}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ap],[data-un],[data-del]');if(!b)return;try{if(b.dataset.del){if(!confirm('حذف العقار نهائياً؟'))return;await api('/rest/v1/listings?id=eq.'+b.dataset.del,{method:'DELETE',headers:{Prefer:'return=minimal'}})}else{const ap=!!b.dataset.ap;await api('/rest/v1/listings?id=eq.'+(b.dataset.ap||b.dataset.un),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:ap?'approved':'pending',verified:ap})})}await load();draw();toast('تم')}catch{toast('تعذر التنفيذ')}});
+start();
+</script></body></html>

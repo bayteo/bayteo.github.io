@@ -59,7 +59,7 @@ function logout(){localStorage.removeItem(SK);location.reload()}
 $('lf').onsubmit=async e=>{e.preventDefault();$('lb').disabled=true;$('le').textContent='';try{const r=await fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('em').value.trim(),password:$('pw').value})});if(!r.ok)throw 0;const j=await r.json();localStorage.setItem(SK,JSON.stringify({access_token:j.access_token,refresh_token:j.refresh_token,email:j.user?.email,exp:Date.now()+(j.expires_in-60)*1000}));start()}catch{$('le').textContent='بيانات الدخول غير صحيحة';$('lb').disabled=false}};
 $('mb').onclick=()=>$('sd').classList.toggle('open');
 const TB=['listings','bookings','properties','units','contacts','offers','contracts','installments','payments','expenses','deposits','tasks','maintenance'];
-async function load(){const r=await Promise.all(TB.map(t=>api('/rest/v1/'+t+'?select=*&order=created_at.desc').catch(()=>[])));TB.forEach((t,i)=>D[t]=r[i]||[])}
+async function load(){const r=await Promise.all(TB.map(t=>api('/rest/v1/'+t+'?select=*&order='+(t==='installments'?'due_date.asc':'created_at.desc')).catch(()=>[])));TB.forEach((t,i)=>D[t]=r[i]||[])}
 const by=(t,id)=>D[t].find(x=>x.id===id);
 const nm=(t,id,k='name')=>{const x=by(t,id);return x?(x[k]||x.number||x.title||'-'):'-'};
 const N=v=>Number(v||0),sar=v=>'SAR '+N(v).toLocaleString('en-US',{maximumFractionDigits:0});

@@ -1,0 +1,20 @@
+name: uptime
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: check site and API
+        run: |
+          set -e
+          code=$(curl -s -o /tmp/app.html -w '%{http_code}' --max-time 20 https://bayteo.github.io/app/)
+          echo "app: $code"
+          [ "$code" = "200" ]
+          SB=$(grep -o 'https://[a-z0-9]*\.supabase\.co' /tmp/app.html | head -1)
+          KEY=$(grep -o 'sb_publishable_[A-Za-z0-9_-]*' /tmp/app.html | head -1)
+          api=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 -H "apikey: $KEY" "$SB/rest/v1/listings_public?select=id&limit=1")
+          echo "api: $api"
+          [ "$api" = "200" ]

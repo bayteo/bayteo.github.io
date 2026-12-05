@@ -1,0 +1,22 @@
+name: ui7
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-ui7.yml'
+  workflow_dispatch:
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack and commit
+        run: |
+          cat deploy7/b64.* | tr -d '\n' | base64 -d | tar xz
+          rm -rf deploy7
+          git config user.name bayteo-deploy
+          git config user.email deploy@bayteo.local
+          git add -A
+          git commit -m "ui7: agency property management module" || echo nothing
+          git push

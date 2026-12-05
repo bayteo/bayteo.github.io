@@ -1,0 +1,22 @@
+name: ui12
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-ui12.yml'
+  workflow_dispatch:
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack and commit
+        run: |
+          cat deploy12/b64.* | tr -d '\n' | base64 -d | tar xz
+          rm -rf deploy12
+          git config user.name bayteo-deploy
+          git config user.email deploy@bayteo.local
+          git add -A
+          git commit -m "ui12: agency analytics dashboard" || echo nothing
+          git push

@@ -1,0 +1,22 @@
+name: ui14
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-ui14.yml'
+  workflow_dispatch:
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack and commit
+        run: |
+          cat deploy14/b64.* | tr -d '\n' | base64 -d | tar xz
+          rm -rf deploy14
+          git config user.name bayteo-deploy
+          git config user.email deploy@bayteo.local
+          git add -A
+          git commit -m "ui14: currency label ur fallback" || echo nothing
+          git push

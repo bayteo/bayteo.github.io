@@ -22,6 +22,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:11px 10px;border-bottom:
 .empty{text-align:center;padding:30px;color:var(--m)}.tw{overflow-x:auto}
 #toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#17211c;color:#fff;padding:10px 18px;border-radius:12px;display:none;z-index:99}
 @media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:fixed;bottom:0;inset-inline:0;top:auto;z-index:30;border-radius:0;border-width:1px 0 0;display:flex;padding:4px 4px max(6px,env(safe-area-inset-bottom));overflow-x:auto;gap:2px}.nv{flex-direction:column;gap:2px;font-size:11px;padding:6px 10px;min-width:64px;justify-content:center;align-items:center;text-align:center}body{padding-bottom:74px}.wrap{padding:12px}table{display:block;overflow-x:auto}}
+.lb2{display:block;margin:8px 0;font-size:13px;font-weight:600}.lb2 .f{margin-top:4px;width:100%}
 </style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script></head><body>
 <div class="top"><div class="logo"><svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#0f5a46"/><path d="M13 31 32 14l19 17" fill="none" stroke="#d9a441" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 29v21h26V29" fill="none" stroke="#fff" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 50V39a5 5 0 0 1 10 0v11" fill="#d9a441"/></svg><div>BAYTEO<small>BUSINESS</small></div></div><div class="sp"><button class="btn o" id="lg">EN</button><span id="who"></span><button class="btn o" id="out" style="display:none"></button></div></div>
 <div class="wrap" id="app"></div><div id="toast"></div>
@@ -31,12 +32,12 @@ const D={ar:{chat:'المحادثات',signin:'تسجيل الدخول',signup:'
 status:'حالة الحساب',profile:'بيانات الوكالة',docs:'المستندات الرسمية',save:'حفظ',submit:'إرسال للمراجعة',name:'الاسم التجاري',owner:'اسم المسؤول',phone:'رقم الجوال',country:'الدولة',city:'المدينة',address:'العنوان',web:'الموقع الإلكتروني',desc:'وصف الوكالة',cr:'رقم السجل التجاري',lic:'رقم ترخيص الوساطة',
 regtitle:'سجّل وكالتك العقارية',regsub:'أنشئ حساب الوكالة، ارفع مستنداتك الرسمية، وتُراجع من إدارة BAYTEO قبل منح شارة "موثقة".',
 s_new:'جديد',s_under_review:'قيد المراجعة',s_verified:'موثق',s_rejected:'مرفوض',s_needs_docs:'يحتاج استكمال مستندات',s_suspended:'موقوف',s_license_expired:'منتهي الترخيص',
-upload:'رفع',required:'مطلوب',optional:'اختياري',exp:'تاريخ الانتهاء',uploaded:'مرفوع',approved:'معتمد',rejected_d:'مرفوض',del:'حذف',note:'ملاحظة الإدارة',saved:'تم الحفظ',sent:'أُرسل للمراجعة',needreq:'ارفع المستندات المطلوبة أولاً',private:'المستندات خاصة ولا تظهر للعملاء.',confirm:'تأكيد',notyet:'لا توجد وكالة بعد',members:'فريق الوكالة',listings:'إعلاناتي',leads:'الاستفسارات',viewings:'المعاينات',team:'الفريق',addl:'إعلان جديد',title:'عنوان الإعلان',price:'السعر (ريال)',area:'المساحة',rooms:'غرف',baths:'دورات مياه',sale:'بيع',rent:'إيجار',ptype:'النوع',tphone:'جوال التواصل',wapp:'واتساب (966...)',photos:'الصور',lst_s:{pending:'قيد المراجعة',approved:'منشور'},addm:'إضافة عضو بالبريد (يجب أن يملك حساباً)',role:'الدور',r_owner:'مالك',r_manager:'مدير',r_agent:'وكيل',r_viewer:'مشاهد',noacc:'هذا البريد ليس له حساب. اطلب منه التسجيل أولاً',lname:'الاسم',lmsg:'الرسالة',lphone:'الجوال',lst:'الحالة',lnew:'جديد',lcontacted:'تم التواصل',lclosed:'مغلق',nolist:'لا توجد إعلانات',nolead:'لا توجد استفسارات',editl:'تعديل',delc:'حذف الإعلان؟',needver:'الإعلانات تُراجع قبل ظهورها',overview:'نظرة عامة'},
+upload:'رفع',required:'مطلوب',optional:'اختياري',exp:'تاريخ الانتهاء',uploaded:'مرفوع',approved:'معتمد',rejected_d:'مرفوض',del:'حذف',note:'ملاحظة الإدارة',saved:'تم الحفظ',sent:'أُرسل للمراجعة',needreq:'ارفع المستندات المطلوبة أولاً',private:'المستندات خاصة ولا تظهر للعملاء.',confirm:'تأكيد',notyet:'لا توجد وكالة بعد',members:'فريق الوكالة',listings:'إعلاناتي',leads:'الاستفسارات',viewings:'المعاينات',team:'الفريق',addl:'إعلان جديد',title:'عنوان الإعلان',price:'السعر (ريال)',area:'المساحة',rooms:'غرف',baths:'دورات مياه',sale:'بيع',rent:'إيجار',ptype:'النوع',tphone:'جوال التواصل',wapp:'واتساب (966...)',photos:'الصور',lst_s:{pending:'قيد المراجعة',approved:'منشور'},addm:'إضافة عضو بالبريد (يجب أن يملك حساباً)',role:'الدور',r_owner:'مالك',r_manager:'مدير',r_agent:'وكيل',r_viewer:'مشاهد',noacc:'هذا البريد ليس له حساب. اطلب منه التسجيل أولاً',lname:'الاسم',lmsg:'الرسالة',lphone:'الجوال',lst:'الحالة',lnew:'جديد',lcontacted:'تم التواصل',lclosed:'مغلق',nolist:'لا توجد إعلانات',nolead:'لا توجد استفسارات',editl:'تعديل',delc:'حذف الإعلان؟',needver:'الإعلانات تُراجع قبل ظهورها',mgmt:'إدارة العقارات',mg_dash:'لوحة التحكم',mg_props:'العقارات',mg_units:'الوحدات',mg_owners:'الملاك',mg_tenants:'المستأجرون',mg_contracts:'العقود',mg_payments:'المدفوعات',mg_maint:'الصيانة',mg_cases:'القضايا',mg_rep:'التقارير',mg_add:'إضافة',mg_cancel:'إلغاء',mg_empty:'لا توجد سجلات بعد',mgf_name:'الاسم',mgf_city:'المدينة',mgf_district:'الحي',mgf_ptype:'النوع',mgf_notes:'ملاحظات',mgf_property_id:'العقار',mgf_rent:'الإيجار السنوي (ريال)',mgf_area:'المساحة م²',mgf_status:'الحالة',mgf_phone:'الجوال',mgf_email:'البريد',mgf_id_number:'رقم الهوية',mgf_unit_id:'الوحدة',mgf_tenant_id:'المستأجر',mgf_owner_id:'المالك',mgf_start_date:'بداية العقد',mgf_end_date:'نهاية العقد',mgf_contract_id:'العقد',mgf_due_date:'تاريخ الاستحقاق',mgf_amount:'المبلغ (ريال)',mgf_paid_at:'تاريخ السداد',mgf_title:'العنوان',mgf_details:'التفاصيل',mgf_cost:'التكلفة (ريال)',mgk_occupancy:'نسبة الإشغال',mgk_units:'الوحدات',mgk_active:'عقود نشطة',mgk_due:'مستحقات قائمة',mgk_overdue:'متأخرات',mgk_exp:'عقود تنتهي خلال 90 يوماً',mgk_maint:'صيانة مفتوحة',mgk_cases:'قضايا مفتوحة',mgk_coll:'تحصيل هذا الشهر',mgs_vacant:'شاغرة',mgs_occupied:'مؤجرة',mgs_maintenance:'صيانة',mgs_active:'نشط',mgs_ended:'منتهٍ',mgs_cancelled:'ملغي',mgs_due:'مستحق',mgs_paid:'مسدد',mgs_open:'مفتوحة',mgs_in_progress:'قيد التنفيذ',mgs_done:'منجزة',mgs_closed:'مغلقة',mg_pt:{apartment:'شقة',villa:'فيلا',house:'بيت',floor:'دور',land:'أرض',office:'مكتب',shop:'محل'},mgr_duet:'مستحقات حسب المستأجر',mgr_occ:'الإشغال حسب العقار',overview:'نظرة عامة'},
 en:{chat:'Chats',signin:'Sign in',signup:'Create account',email:'Email',pw:'Password (min 8 chars)',go:'Sign in',create:'Create account',out:'Sign out',bad:'Invalid details',fail:'Could not complete',
 status:'Account status',profile:'Agency details',docs:'Official documents',save:'Save',submit:'Submit for review',name:'Trade name',owner:'Responsible person',phone:'Mobile',country:'Country',city:'City',address:'Address',web:'Website',desc:'About the agency',cr:'Commercial registration no.',lic:'Brokerage licence no.',
 regtitle:'Register your agency',regsub:'Create the agency account, upload your official documents and BAYTEO admin reviews them before granting the Verified badge.',
 s_new:'New',s_under_review:'Under review',s_verified:'Verified',s_rejected:'Rejected',s_needs_docs:'Documents needed',s_suspended:'Suspended',s_license_expired:'Licence expired',
-upload:'Upload',required:'Required',optional:'Optional',exp:'Expiry date',uploaded:'Uploaded',approved:'Approved',rejected_d:'Rejected',del:'Delete',note:'Admin note',saved:'Saved',sent:'Submitted for review',needreq:'Upload the required documents first',private:'Documents are private and never shown to customers.',confirm:'Confirm',notyet:'No agency yet',members:'Agency team',listings:'My listings',leads:'Inquiries',viewings:'Viewings',team:'Team',addl:'New listing',title:'Listing title',price:'Price (SAR)',area:'Area',rooms:'Rooms',baths:'Baths',sale:'Sale',rent:'Rent',ptype:'Type',tphone:'Contact mobile',wapp:'WhatsApp (966...)',photos:'Photos',lst_s:{pending:'Under review',approved:'Live'},addm:'Add member by email (needs an account)',role:'Role',r_owner:'Owner',r_manager:'Manager',r_agent:'Agent',r_viewer:'Viewer',noacc:'No account for this email. Ask them to sign up first',lname:'Name',lmsg:'Message',lphone:'Mobile',lst:'Status',lnew:'New',lcontacted:'Contacted',lclosed:'Closed',nolist:'No listings',nolead:'No inquiries',editl:'Edit',delc:'Delete listing?',needver:'Listings are reviewed before they appear',overview:'Overview'}};
+upload:'Upload',required:'Required',optional:'Optional',exp:'Expiry date',uploaded:'Uploaded',approved:'Approved',rejected_d:'Rejected',del:'Delete',note:'Admin note',saved:'Saved',sent:'Submitted for review',needreq:'Upload the required documents first',private:'Documents are private and never shown to customers.',confirm:'Confirm',notyet:'No agency yet',members:'Agency team',listings:'My listings',leads:'Inquiries',viewings:'Viewings',team:'Team',addl:'New listing',title:'Listing title',price:'Price (SAR)',area:'Area',rooms:'Rooms',baths:'Baths',sale:'Sale',rent:'Rent',ptype:'Type',tphone:'Contact mobile',wapp:'WhatsApp (966...)',photos:'Photos',lst_s:{pending:'Under review',approved:'Live'},addm:'Add member by email (needs an account)',role:'Role',r_owner:'Owner',r_manager:'Manager',r_agent:'Agent',r_viewer:'Viewer',noacc:'No account for this email. Ask them to sign up first',lname:'Name',lmsg:'Message',lphone:'Mobile',lst:'Status',lnew:'New',lcontacted:'Contacted',lclosed:'Closed',nolist:'No listings',nolead:'No inquiries',editl:'Edit',delc:'Delete listing?',needver:'Listings are reviewed before they appear',mgmt:'Property management',mg_dash:'Dashboard',mg_props:'Properties',mg_units:'Units',mg_owners:'Owners',mg_tenants:'Tenants',mg_contracts:'Leases',mg_payments:'Payments',mg_maint:'Maintenance',mg_cases:'Cases',mg_rep:'Reports',mg_add:'Add',mg_cancel:'Cancel',mg_empty:'No records yet',mgf_name:'Name',mgf_city:'City',mgf_district:'District',mgf_ptype:'Type',mgf_notes:'Notes',mgf_property_id:'Property',mgf_rent:'Annual rent (SAR)',mgf_area:'Area m²',mgf_status:'Status',mgf_phone:'Mobile',mgf_email:'Email',mgf_id_number:'ID number',mgf_unit_id:'Unit',mgf_tenant_id:'Tenant',mgf_owner_id:'Owner',mgf_start_date:'Start date',mgf_end_date:'End date',mgf_contract_id:'Lease',mgf_due_date:'Due date',mgf_amount:'Amount (SAR)',mgf_paid_at:'Paid on',mgf_title:'Title',mgf_details:'Details',mgf_cost:'Cost (SAR)',mgk_occupancy:'Occupancy',mgk_units:'Units',mgk_active:'Active leases',mgk_due:'Outstanding',mgk_overdue:'Overdue',mgk_exp:'Leases ending in 90 days',mgk_maint:'Open maintenance',mgk_cases:'Open cases',mgk_coll:'Collected this month',mgs_vacant:'Vacant',mgs_occupied:'Occupied',mgs_maintenance:'Maintenance',mgs_active:'Active',mgs_ended:'Ended',mgs_cancelled:'Cancelled',mgs_due:'Due',mgs_paid:'Paid',mgs_open:'Open',mgs_in_progress:'In progress',mgs_done:'Done',mgs_closed:'Closed',mg_pt:{apartment:'Apartment',villa:'Villa',house:'House',floor:'Floor',land:'Land',office:'Office',shop:'Shop'},mgr_duet:'Outstanding by tenant',mgr_occ:'Occupancy by property',overview:'Overview'}};
 let LANG=localStorage.getItem('bl')||'ar',S=null,AG=null,TYPES=[],DOCS=[];const t=k=>D[LANG][k]||k,$=i=>document.getElementById(i);
 const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const H=()=>({apikey:KEY,'Content-Type':'application/json',Authorization:'Bearer '+(S?S.access_token:KEY)});
@@ -56,10 +57,10 @@ const f=(j.user?.factors||[]).find(x=>x.factor_type==='totp'&&x.status==='verifi
 async function boot(){S=sess();setLang();if(!S){$('who').textContent='';$('out').style.display='none';return authView('in')}
 $('who').textContent=S.email;$('out').style.display='';try{const a=await api('/rest/v1/agencies?select=*&order=created_at.asc&limit=1');AG=a&&a[0]||null;TYPES=await api('/rest/v1/country_doc_types?select=*&order=sort.asc');if(AG)DOCS=await api('/rest/v1/agency_documents?select=*&agency_id=eq.'+AG.id+'&order=created_at.desc')}catch(e){}render()}
 let TAB='overview';
-function render(){setLang();if(!S)return authView('in');if(!AG)return regView();const ts=['overview','listings','leads','viewings','chat','team','profile','docs'];
-const NI={overview:'layout-dashboard',listings:'building-2',leads:'inbox',viewings:'calendar-days',chat:'message-circle',team:'users',profile:'settings',docs:'folder-open'};
+function render(){setLang();if(!S)return authView('in');if(!AG)return regView();const ts=['overview','mgmt','listings','leads','viewings','chat','team','profile','docs'];
+const NI={overview:'layout-dashboard',listings:'building-2',mgmt:'briefcase',leads:'inbox',viewings:'calendar-days',chat:'message-circle',team:'users',profile:'settings',docs:'folder-open'};
 $('app').innerHTML=`<div class="shell"><nav class="side">${ts.map(x=>`<button class="nv ${TAB===x?'on':''}" data-t="${x}">${BI(NI[x],20)}<span>${t(x)}</span></button>`).join('')}</nav><main id="pane"></main></div>`;
-document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;render();scrollTo(0,0)});({overview:ovView,profile:profView,docs:docView,listings:lsView,leads:ldView,viewings:vwView,chat:()=>chView(),team:tmView})[TAB]()}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;render();scrollTo(0,0)});({overview:ovView,mgmt:()=>mgView(),profile:profView,docs:docView,listings:lsView,leads:ldView,viewings:vwView,chat:()=>chView(),team:tmView})[TAB]()}
 const stBadge=s=>`<span class="badge s-${s}">${t('s_'+s)}</span>`;
 async function ovView(){const ar=LANG==='ar';let L=[],LD=[],VW=[];$('pane').innerHTML=`<div class="cd"><div class="sk" style="height:26px;width:40%"></div><div class="sk" style="height:60px;margin-top:12px"></div></div>`;
 try{[L,LD,VW]=await Promise.all([api('/rest/v1/listings?select=id,status&agency_id=eq.'+AG.id).catch(()=>[]),api('/rest/v1/leads?select=id,status').catch(()=>[]),api('/rest/v1/viewings?select=id,status').catch(()=>[])])}catch{}
@@ -110,6 +111,89 @@ document.querySelectorAll('[data-vp]').forEach(b=>b.onclick=async()=>{const i=do
 async function ldView(){let l=[];try{l=await api('/rest/v1/leads?select=*&agency_id=eq.'+AG.id+'&order=created_at.desc&limit=200')}catch{}
 $('pane').innerHTML=`<div class="cd"><h3>${t('leads')}</h3><table><tr><th></th><th>${t('lname')}</th><th>${t('lphone')}</th><th>${t('lmsg')}</th><th>${t('lst')}</th></tr>${l.map(x=>`<tr><td>${(x.created_at||'').slice(0,10)}</td><td>${E(x.name)}</td><td dir="ltr"><a href="tel:${E(x.phone)}">${E(x.phone)}</a></td><td>${E(x.message)}</td><td><select class="f" data-l="${x.id}" style="height:34px;margin:0">${['new','contacted','closed'].map(s=>`<option value="${s}" ${x.status===s?'selected':''}>${t('l'+s)}</option>`).join('')}</select></td></tr>`).join('')||`<tr><td class="sub">${t('nolead')}</td></tr>`}</table></div>`;
 document.querySelectorAll('[data-l]').forEach(s=>s.onchange=async()=>{try{await api('/rest/v1/leads?id=eq.'+s.dataset.l,{method:'PATCH',body:JSON.stringify({status:s.value})});toast(t('saved'))}catch{toast(t('fail'))}})}
+
+// ===== agency property management (007_biz_mgmt) =====
+const MGT={
+ props:{t:'biz_properties',icon:'building',fields:[['name','text',1],['city'],['district'],['ptype','sel:pt'],['notes','ta']]},
+ units:{t:'biz_units',icon:'layers',fields:[['name','text',1],['property_id','ref:props'],['rent','num'],['area','num'],['status','sel:st_u'],['notes','ta']]},
+ owners:{t:'biz_owners',icon:'user-check',fields:[['name','text',1],['phone'],['email'],['notes','ta']]},
+ tenants:{t:'biz_tenants',icon:'users',fields:[['name','text',1],['phone'],['email'],['id_number'],['notes','ta']]},
+ contracts:{t:'biz_contracts',icon:'scroll-text',fields:[['unit_id','ref:units',1],['tenant_id','ref:tenants'],['owner_id','ref:owners'],['start_date','date',1],['end_date','date',1],['rent','num',1],['status','sel:st_c'],['notes','ta']]},
+ payments:{t:'biz_payments',icon:'banknote',fields:[['contract_id','ref:contracts',1],['due_date','date',1],['amount','num',1],['status','sel:st_p'],['paid_at','date'],['notes','ta']]},
+ maint:{t:'biz_maintenance',icon:'activity',fields:[['unit_id','ref:units'],['title','text',1],['details','ta'],['status','sel:st_m'],['cost','num']]},
+ cases:{t:'biz_cases',icon:'scale',fields:[['unit_id','ref:units'],['title','text',1],['details','ta'],['status','sel:st_x']]}
+};
+const MGSEL={pt:['apartment','villa','house','floor','land','office','shop'],st_u:['vacant','occupied','maintenance'],st_c:['active','ended','cancelled'],st_p:['due','paid'],st_m:['open','in_progress','done'],st_x:['open','in_progress','closed']};
+let MGSUB='dash',MGC={},MGEDIT=null;
+const mgRef=(sub,id)=>{const r=(MGC[sub]||[]).find(x=>x.id===id);if(!r)return '—';if(sub==='contracts')return mgRef('units',r.unit_id)+' · '+(r.end_date||'');return r.name||r.title||'—'};
+const mgVal=(k,f,v)=>{if(v==null||v==='')return '—';const[kind,arg]=(f[1]||'text').split(':');if(kind==='ref')return mgRef(arg,v);if(kind==='sel')return f[0]==='ptype'?(t('mg_pt')[v]||v):(t('mgs_'+v)||v);if(kind==='num')return (+v).toLocaleString('en');return v};
+async function mgLoad(){const ks=Object.keys(MGT);const rs=await Promise.all(ks.map(k=>api('/rest/v1/'+MGT[k].t+'?select=*&agency_id=eq.'+AG.id+'&order=created_at.desc&limit=500').catch(()=>[])));ks.forEach((k,i)=>MGC[k]=rs[i]||[])}
+async function mgView(){
+ const subs=['dash',...Object.keys(MGT),'rep'];
+ const IC={dash:'layout-dashboard',rep:'chart-column'};Object.keys(MGT).forEach(k=>IC[k]=MGT[k].icon);
+ $('pane').innerHTML=`<div class="cd"><div class="sk" style="height:26px;width:40%"></div></div>`;
+ try{await mgLoad()}catch(e){}
+ $('pane').innerHTML=`<div class="cd" style="display:flex;gap:6px;flex-wrap:wrap;padding:10px">${subs.map(x=>`<button class="btn ${MGSUB===x?'y':'l'} s" data-mg="${x}">${BI(IC[x],16)} ${t('mg_'+x)}</button>`).join('')}</div><div id="mgc"></div>`;
+ document.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{MGSUB=b.dataset.mg;MGEDIT=null;mgView()});
+ if(MGSUB==='dash')return mgDash();if(MGSUB==='rep')return mgRep();mgEnt(MGSUB);
+}
+function mgDash(){
+ const ar=LANG==='ar',U=MGC.units||[],C=MGC.contracts||[],P=MGC.payments||[],M=MGC.maint||[],X=MGC.cases||[];
+ const today=new Date().toISOString().slice(0,10),in90=new Date(Date.now()+90*864e5).toISOString().slice(0,10),mo=today.slice(0,7);
+ const occ=U.length?Math.round(100*U.filter(u=>u.status==='occupied').length/U.length):0;
+ const due=P.filter(p=>p.status==='due'),over=due.filter(p=>p.due_date<today);
+ const dueSum=due.reduce((a,p)=>a+ +p.amount,0),overSum=over.reduce((a,p)=>a+ +p.amount,0);
+ const pm=P.filter(p=>(p.due_date||'').startsWith(mo)),paid=pm.filter(p=>p.status==='paid').reduce((a,p)=>a+ +p.amount,0),all=pm.reduce((a,p)=>a+ +p.amount,0);
+ const coll=all?Math.round(100*paid/all):(ar?'—':'—');
+ const exp=C.filter(c=>c.status==='active'&&c.end_date>=today&&c.end_date<=in90);
+ const K=[['percent',occ+'%',t('mgk_occupancy')],['layers',U.length,t('mgk_units')],['scroll-text',C.filter(c=>c.status==='active').length,t('mgk_active')],['banknote',dueSum.toLocaleString('en'),t('mgk_due')],['triangle-alert',overSum.toLocaleString('en')+' ('+over.length+')',t('mgk_overdue')],['clock',exp.length,t('mgk_exp')],['activity',M.filter(m=>m.status!=='done').length,t('mgk_maint')],['scale',X.filter(x=>x.status!=='closed').length,t('mgk_cases')],['chart-column',coll+(all?'%':''),t('mgk_coll')]];
+ $('mgc').innerHTML=`<div class="kp">${K.map(k=>`<div class="k">${BI(k[0],22)}<b>${k[1]}</b><span>${k[2]}</span></div>`).join('')}</div>
+ ${exp.length?`<div class="cd"><h3>${t('mgk_exp')}</h3><table><tr><th>${t('mgf_unit_id')}</th><th>${t('mgf_tenant_id')}</th><th>${t('mgf_end_date')}</th><th>${t('mgf_rent')}</th></tr>${exp.map(c=>`<tr><td>${E(mgRef('units',c.unit_id))}</td><td>${E(mgRef('tenants',c.tenant_id))}</td><td>${c.end_date}</td><td>${(+c.rent).toLocaleString('en')}</td></tr>`).join('')}</table></div>`:''}
+ ${over.length?`<div class="cd"><h3>${t('mgk_overdue')}</h3><table><tr><th>${t('mgf_contract_id')}</th><th>${t('mgf_due_date')}</th><th>${t('mgf_amount')}</th></tr>${over.map(p=>`<tr><td>${E(mgRef('contracts',p.contract_id))}</td><td>${p.due_date}</td><td>${(+p.amount).toLocaleString('en')}</td></tr>`).join('')}</table></div>`:''}`;
+}
+function mgRep(){
+ const P=MGC.payments||[],C=MGC.contracts||[],U=MGC.units||[],PR=MGC.props||[];
+ const byT={};P.filter(p=>p.status==='due').forEach(p=>{const c=C.find(x=>x.id===p.contract_id)||{};const n=mgRef('tenants',c.tenant_id);byT[n]=(byT[n]||0)+ +p.amount});
+ const byP=PR.map(pr=>{const us=U.filter(u=>u.property_id===pr.id);return[pr.name,us.length,us.filter(u=>u.status==='occupied').length]});
+ $('mgc').innerHTML=`<div class="cd"><h3>${t('mgr_duet')}</h3><table><tr><th>${t('mgf_tenant_id')}</th><th>${t('mgf_amount')}</th></tr>${Object.entries(byT).map(x=>`<tr><td>${E(x[0])}</td><td>${x[1].toLocaleString('en')}</td></tr>`).join('')||`<tr><td class="sub">${t('mg_empty')}</td></tr>`}</table></div>
+ <div class="cd"><h3>${t('mgr_occ')}</h3><table><tr><th>${t('mg_props')}</th><th>${t('mgk_units')}</th><th>${t('mgs_occupied')}</th></tr>${byP.map(x=>`<tr><td>${E(x[0])}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')||`<tr><td class="sub">${t('mg_empty')}</td></tr>`}</table></div>`;
+}
+function mgEnt(k){
+ const cfg=MGT[k],rows=MGC[k]||[];
+ const cols=cfg.fields.filter(f=>f[0]!=='notes'&&f[0]!=='details').slice(0,4);
+ let form='';
+ if(MGEDIT){
+  const row=MGEDIT==='new'?{}:rows.find(x=>x.id===MGEDIT)||{};
+  form=`<div class="cd"><h3>${MGEDIT==='new'?t('mg_add'):t('editl')} — ${t('mg_'+k)}</h3>${cfg.fields.map(f=>{
+   const[kind,arg]=(f[1]||'text').split(':'),v=row[f[0]]??'',lab=t('mgf_'+f[0])+(f[2]?' *':'');
+   if(kind==='ta')return`<label class="lb2">${lab}<textarea class="f" id="mgf_${f[0]}" rows="2">${E(v)}</textarea></label>`;
+   if(kind==='sel')return`<label class="lb2">${lab}<select class="f" id="mgf_${f[0]}"><option value=""></option>${MGSEL[arg].map(o=>`<option value="${o}" ${v===o?'selected':''}>${f[0]==='ptype'?(t('mg_pt')[o]||o):t('mgs_'+o)}</option>`).join('')}</select></label>`;
+   if(kind==='ref')return`<label class="lb2">${lab}<select class="f" id="mgf_${f[0]}"><option value=""></option>${(MGC[arg]||[]).map(r=>`<option value="${r.id}" ${v===r.id?'selected':''}>${E(mgRef(arg,r.id))}</option>`).join('')}</select></label>`;
+   const ty=kind==='num'?'number':kind==='date'?'date':'text';
+   return`<label class="lb2">${lab}<input class="f" id="mgf_${f[0]}" type="${ty}" ${kind==='num'?'step="any" min="0"':''} value="${E(v)}"></label>`;
+  }).join('')}<div style="display:flex;gap:8px;margin-top:10px"><button class="btn y" id="mgsv">${BI('save',16)} ${t('save')}</button><button class="btn l" id="mgcn">${t('mg_cancel')}</button></div></div>`;
+ }
+ $('mgc').innerHTML=form+`<div class="cd"><div class="sp"><h3 style="margin:0">${t('mg_'+k)}</h3><button class="btn y s" id="mgad">${BI('plus',16)} ${t('mg_add')}</button></div><table><tr>${cols.map(f=>`<th>${t('mgf_'+f[0])}</th>`).join('')}<th></th></tr>${rows.map(r=>`<tr>${cols.map(f=>`<td>${E(mgVal(k,f,r[f[0]]))}</td>`).join('')}<td><button class="btn l s" data-me="${r.id}">${BI('pencil',14)}</button></td></tr>`).join('')||`<tr><td class="sub">${t('mg_empty')}</td></tr>`}</table></div>`;
+ $('mgad').onclick=()=>{MGEDIT='new';mgEnt(k)};
+ document.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{MGEDIT=b.dataset.me;mgEnt(k);scrollTo(0,0)});
+ if(MGEDIT){
+  $('mgcn').onclick=()=>{MGEDIT=null;mgEnt(k)};
+  $('mgsv').onclick=async()=>{
+   const body={agency_id:AG.id};let miss=false;
+   cfg.fields.forEach(f=>{const el=$('mgf_'+f[0]);let v=el.value.trim();const[kind]=(f[1]||'text').split(':');
+    if(v==='')v=null;if(f[2]&&!v)miss=true;
+    if(kind==='num'&&v!=null)v=+v;body[f[0]]=v});
+   if(miss)return toast(t('bad'));
+   if(MGEDIT==='new'){delete body.id}
+   try{
+    if(MGEDIT==='new')await api('/rest/v1/'+cfg.t,{method:'POST',body:JSON.stringify(body)});
+    else await api('/rest/v1/'+cfg.t+'?id=eq.'+MGEDIT,{method:'PATCH',body:JSON.stringify(body)});
+    toast(t('saved'));MGEDIT=null;await mgLoad();mgEnt(k);
+   }catch(e){toast(t('fail'))}
+  };
+ }
+}
+
 let POLL=null;
 async function chView(id){if(POLL){clearInterval(POLL);POLL=null}if(id)return chRoom(id);let l=[],n=[];try{l=await api('/rest/v1/conversations?select=id,title,last_at&agency_id=eq.'+AG.id+'&order=last_at.desc');n=await api('/rest/v1/notifications?select=body,created_at,read&order=created_at.desc&limit=8')}catch{}
 $('pane').innerHTML=`<div class="cd"><h3>${t('chat')}</h3>${l.length?l.map(c=>`<div class="cd" style="cursor:pointer;margin:8px 0" data-c="${c.id}"><b>${E(c.title||'')}</b><div class="sub">${new Date(c.last_at).toLocaleString(LANG==='ar'?'ar-SA':'en-GB')}</div></div>`).join(''):`<p class="sub">${LANG==='ar'?'لا توجد محادثات بعد.':'No conversations yet.'}</p>`}</div>`+(n.length?`<div class="cd"><h3>${BI('bell',18)}</h3>${n.map(x=>`<div class="sub" style="${x.read?'':'font-weight:700'}">${E(x.body||'')}</div>`).join('')}</div>`:'');

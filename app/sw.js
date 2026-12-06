@@ -10,3 +10,5 @@ self.addEventListener('fetch',e=>{
     return hit||net;
   }));
 });
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(_){}e.waitUntil(self.registration.showNotification(d.t||'BAYTEO',{body:d.b||'',dir:'rtl',lang:'ar',data:{u:d.u||'/app/#chat'}}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=(e.notification.data&&e.notification.data.u)||'/app/#chat';e.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if(c.url.includes('/app/')&&'focus' in c){if('navigate' in c)c.navigate(u).catch(()=>{});return c.focus()}}return clients.openWindow(u)}))});

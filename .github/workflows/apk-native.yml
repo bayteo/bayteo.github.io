@@ -24,7 +24,7 @@ jobs:
           set -e
           mkdir -p native/www && cd native
           npm init -y >/dev/null
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/status-bar@6 @capacitor/app@6 --no-audit --no-fund
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/status-bar@6 @capacitor/app@6 @capacitor/push-notifications@6 --no-audit --no-fund
           cat > capacitor.config.json <<'X'
           {"appId":"com.bayteo.app","appName":"BAYTEO","webDir":"www","server":{"url":"https://bayteo.github.io/app/","androidScheme":"https","errorPath":"offline.html","allowNavigation":["bayteo.github.io","*.supabase.co","*.tile.openstreetmap.org","unpkg.com"]},"android":{"allowMixedContent":false}}
           X
@@ -35,6 +35,10 @@ jobs:
           <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAYTEO</title><body style="font-family:sans-serif;background:#f6f3ec;color:#1d2b25;text-align:center;padding:60px 24px"><h2>لا يوجد اتصال بالإنترنت</h2><p>تأكد من الشبكة ثم أعد المحاولة.</p><button onclick="location.href='https://bayteo.github.io/app/'" style="background:#0f5a46;color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:18px">إعادة المحاولة</button></body></html>
           X
           npx cap add android
+          cat > android/app/google-services.json <<'X'
+          {"project_info":{"project_number":"373569369755","project_id":"bayteo-app"},"client":[{"client_info":{"mobilesdk_app_id":"1:373569369755:android:95bbf5d832654adea4383e","android_client_info":{"package_name":"com.bayteo.app"}},"api_key":[{"current_key":"AIzaSyDovLKo3djdRbs963vqKdbj-geRWyzMTrg"}]}],"configuration_version":"1"}
+          X
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           npx cap sync android
       - name: Package name, version, signing, status bar
         run: |
@@ -43,8 +47,8 @@ jobs:
           import re
           p='native/android/app/build.gradle'
           s=open(p).read()
-          s=re.sub(r'versionCode \d+','versionCode 20',s)
-          s=re.sub(r'versionName "[^"]*"','versionName "2.0"',s)
+          s=re.sub(r'versionCode \d+','versionCode 21',s)
+          s=re.sub(r'versionName "[^"]*"','versionName "2.1"',s)
           s=re.sub(r'(buildTypes\s*\{\s*release\s*\{)',r'\1\n            signingConfig signingConfigs.release',s,1)
           sc="""    signingConfigs {
               release {

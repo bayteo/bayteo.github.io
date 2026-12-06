@@ -184,7 +184,7 @@ jobs:
           sleep 3
           adb exec-out screencap -p > emu-back1.png
           adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2
-          adb shell input tap 900 2100
+          adb shell input tap 750 2100
           sleep 5
           adb exec-out screencap -p > emu-tab.png
           adb shell input keyevent KEYCODE_BACK
@@ -196,7 +196,7 @@ jobs:
           adb shell input keyevent KEYCODE_BACK
           sleep 3
           adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2
-          adb logcat -d > logcat-full.txt; grep -iE 'chromium|capacitor|console|AndroidRuntime|FATAL' logcat-full.txt | tail -60
+          adb logcat -d > logcat-full.txt; grep -iE 'chromium|capacitor|console|AndroidRuntime|FATAL|firebase|FCM|google.android.gms.*(error|fail)' logcat-full.txt | tail -60
           ls -l emu-*.png
           X
       - uses: reactivecircus/android-emulator-runner@v2

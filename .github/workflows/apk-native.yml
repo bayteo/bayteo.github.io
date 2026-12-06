@@ -170,14 +170,25 @@ jobs:
           adb shell pidof com.bayteo.app
           adb shell wm size
           adb exec-out screencap -p > emu-home.png
-          adb shell input tap 960 170
+          adb shell input tap 990 230
           sleep 4
           adb exec-out screencap -p > emu-drawer.png
           adb shell input keyevent KEYCODE_BACK
-          sleep 2
+          sleep 3
+          adb exec-out screencap -p > emu-back1.png
+          adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2
           adb shell input tap 540 2250
           sleep 5
           adb exec-out screencap -p > emu-tab.png
+          adb shell input keyevent KEYCODE_BACK
+          sleep 3
+          adb exec-out screencap -p > emu-back2.png
+          adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2
+          adb shell input keyevent KEYCODE_BACK
+          sleep 3
+          adb shell input keyevent KEYCODE_BACK
+          sleep 3
+          adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2
           adb logcat -d -s chromium:E Capacitor:E AndroidRuntime:E | tail -20
           ls -l emu-*.png
           X

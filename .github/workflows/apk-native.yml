@@ -167,6 +167,9 @@ jobs:
           adb shell am start -W -n com.bayteo.app/.MainActivity
           sleep 30
           adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -3
+          echo NET; adb shell ping -c 2 -W 3 8.8.8.8 | tail -3; adb shell ping -c 2 -W 3 mcodbcxqdpyryeepbknw.supabase.co | tail -3
+          sleep 25
+          adb exec-out screencap -p > emu-home55.png
           adb shell pidof com.bayteo.app
           adb shell wm size
           adb exec-out screencap -p > emu-home.png
@@ -189,7 +192,7 @@ jobs:
           adb shell input keyevent KEYCODE_BACK
           sleep 3
           adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -2
-          adb logcat -d -s chromium:E Capacitor:E AndroidRuntime:E | tail -20
+          adb logcat -d > logcat-full.txt; grep -iE 'chromium|capacitor|console|AndroidRuntime|FATAL' logcat-full.txt | tail -60
           ls -l emu-*.png
           X
       - uses: reactivecircus/android-emulator-runner@v2
@@ -208,6 +211,7 @@ jobs:
         run: |
           mkdir -p download/native-test
           cp emu-*.png download/native-test/ || true
+          tail -400 logcat-full.txt > download/native-test/logcat-tail.txt || true
           git config user.name "bayteo-apk-bot"; git config user.email "bot@users.noreply.github.com"
           git add download/native-test
           git commit -m "native apk emulator screenshots" || echo "nothing"

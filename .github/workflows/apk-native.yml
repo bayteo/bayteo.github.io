@@ -86,7 +86,9 @@ jobs:
               </style>
               <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
                   <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
-                  <item name="windowSplashScreenAnimatedIcon">@drawable/splash</item>
+                  <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+                  <item name="android:windowBackground">@drawable/splash</item>
+                  <item name="android:statusBarColor">@color/ic_launcher_background</item>
                   <item name="android:background">@drawable/splash</item>
               </style>
           </resources>
@@ -128,10 +130,15 @@ jobs:
               badge(n).save('{}/mipmap-{}/ic_launcher_round.png'.format(R,dd))
           for dd,n in (('mdpi',108),('hdpi',162),('xhdpi',216),('xxhdpi',324),('xxxhdpi',432)):
               fg(n).save('{}/mipmap-{}/ic_launcher_foreground.png'.format(R,dd))
-          fg(432).save('{}/drawable/splash.png'.format(R))
-          for p in glob.glob('{}/drawable-port-*/splash.png'.format(R))+glob.glob('{}/drawable-land-*/splash.png'.format(R)):
+          import glob as g2
+          for dd,n in (('mdpi',175),('hdpi',262),('xhdpi',350),('xxhdpi',525),('xxxhdpi',700)):
+              os.makedirs('{}/drawable-{}'.format(R,dd),exist_ok=True)
+              fg(n).save('{}/drawable-{}/splash_logo.png'.format(R,dd))
+          for p in g2.glob('{}/drawable*/splash.png'.format(R)):
               os.remove(p)
           X
+          printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<layer-list xmlns:android="http://schemas.android.com/apk/res/android">' '    <item android:drawable="@color/ic_launcher_background"/>' '    <item><bitmap android:src="@drawable/splash_logo" android:gravity="center"/></item>' '</layer-list>' > $R/drawable/splash.xml
+          cat $R/drawable/splash.xml
           ls native/android/app/src/main/res/mipmap-xxxhdpi native/android/app/src/main/res/mipmap-anydpi-v26
       - name: Signing key (existing one, same as the earlier build)
         run: |

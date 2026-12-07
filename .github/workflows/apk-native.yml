@@ -47,8 +47,8 @@ jobs:
           import re
           p='native/android/app/build.gradle'
           s=open(p).read()
-          s=re.sub(r'versionCode \d+','versionCode 22',s)
-          s=re.sub(r'versionName "[^"]*"','versionName "2.2"',s)
+          s=re.sub(r'versionCode \d+','versionCode 23',s)
+          s=re.sub(r'versionName "[^"]*"','versionName "2.3"',s)
           s=re.sub(r'(buildTypes\s*\{\s*release\s*\{)',r'\1\n            signingConfig signingConfigs.release',s,1)
           sc="""    signingConfigs {
               release {
@@ -130,6 +130,45 @@ jobs:
               badge(n).save('{}/mipmap-{}/ic_launcher_round.png'.format(R,dd))
           for dd,n in (('mdpi',108),('hdpi',162),('xhdpi',216),('xxhdpi',324),('xxxhdpi',432)):
               fg(n).save('{}/mipmap-{}/ic_launcher_foreground.png'.format(R,dd))
+          W=(255,255,255,255)
+          def wglyph(d,s,ox,oy):
+              def P(x,y): return (x*s+ox,y*s+oy)
+              roof=[P(13,31),P(32,14),P(51,31)]
+              w=max(1.0,5*s)
+              d.line(roof,fill=W,width=round(w),joint='curve')
+              r=w/2
+              for p in (roof[0],roof[-1]): d.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=W)
+              body=[P(19,29),P(19,50),P(45,50),P(45,29)]
+              d.line(body,fill=W,width=max(1,round(4.5*s)),joint='curve')
+              x0,y0=P(27,39); x1,y1=P(37,50)
+              d.rectangle([x0,y0,x1,y1],fill=W)
+              cx,cy=P(32,39); rr=5*s
+              d.ellipse([cx-rr,cy-rr,cx+rr,cy+rr],fill=W)
+          for dd,n in (('mdpi',24),('hdpi',36),('xhdpi',48),('xxhdpi',72),('xxxhdpi',96)):
+              os.makedirs('{}/drawable-{}'.format(R,dd),exist_ok=True)
+              m=n*SS; im=Image.new('RGBA',(m,m),(0,0,0,0)); d=ImageDraw.Draw(im)
+              wglyph(d,m/64.0,0,0)
+              im.resize((n,n),Image.LANCZOS).save('{}/drawable-{}/ic_notification.png'.format(R,dd))
+          import wave, math, struct
+          os.makedirs(R+'/raw',exist_ok=True)
+          sr=44100; buf=[0.0]*int(0.65*sr)
+          for fr,t0 in ((659.25,0.0),(880.0,0.18)):
+              for i in range(int(t0*sr),len(buf)):
+                  t=i/sr
+                  buf[i]+=0.42*math.exp(-3.0*(t-t0))*math.sin(2*math.pi*fr*t)
+          with wave.open(R+'/raw/bayteo_chime.wav','wb') as wv:
+              wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(sr)
+              wv.writeframes(b''.join(struct.pack('<h',max(-32767,min(32767,int(v*32767)))) for v in buf))
+          os.makedirs('download',exist_ok=True)
+          bim=Image.new('RGBA',(1024,512),(15,90,70,255)); bd=ImageDraw.Draw(bim)
+          glyph(bd,5.0,80,120)
+          try:
+              from PIL import ImageFont
+              fnt=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',110)
+              bd.text((470,200),'BAYTEO',font=fnt,fill=(255,255,255,255))
+          except Exception as e:
+              print('banner font fallback:',e)
+          bim.convert('RGB').save('download/notify-banner.png')
           import glob as g2
           for dd,n in (('mdpi',175),('hdpi',262),('xhdpi',350),('xxhdpi',525),('xxxhdpi',700)):
               os.makedirs('{}/drawable-{}'.format(R,dd),exist_ok=True)
@@ -140,6 +179,32 @@ jobs:
           printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<layer-list xmlns:android="http://schemas.android.com/apk/res/android">' '    <item android:drawable="@color/ic_launcher_background"/>' '    <item><bitmap android:src="@drawable/splash_logo" android:gravity="center"/></item>' '</layer-list>' > $R/drawable/splash.xml
           cat $R/drawable/splash.xml
           ls native/android/app/src/main/res/mipmap-xxxhdpi native/android/app/src/main/res/mipmap-anydpi-v26
+      - name: Wire Firebase into the build and set notification defaults
+        run: |
+          set -e
+          python3 - <<'X'
+          p='native/android/build.gradle'
+          s=open(p).read()
+          if 'google-services' not in s:
+              s=s.replace("classpath 'com.android.tools.build:gradle:","classpath 'com.google.gms:google-services:4.4.2'\n        classpath 'com.android.tools.build:gradle:",1)
+          open(p,'w').write(s)
+          p='native/android/app/build.gradle'
+          s=open(p).read()
+          if 'google-services' not in s:
+              s=s.rstrip()+"\n\napply plugin: 'com.google.gms.google-services'\n"
+          open(p,'w').write(s)
+          p='native/android/app/src/main/AndroidManifest.xml'
+          s=open(p).read()
+          if 'default_notification_icon' not in s:
+              md=('<meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_notification" />\n'
+                  '        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/ic_launcher_background" />\n'
+                  '        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="bayteo_alerts" />\n'
+                  '    </application>')
+              s=s.replace('</application>',md,1)
+          open(p,'w').write(s)
+          X
+          grep -n 'google-services' native/android/build.gradle native/android/app/build.gradle
+          grep -c 'default_notification' native/android/app/src/main/AndroidManifest.xml
       - name: Signing key (existing one, same as the earlier build)
         run: |
           set -e

@@ -36,7 +36,7 @@ jobs:
           X
           npx cap add android
           cat > android/app/google-services.json <<'X'
-          {"project_info":{"project_number":"373569369755","project_id":"bayteo-app"},"client":[{"client_info":{"mobilesdk_app_id":"1:373569369755:android:95bbf5d832654adea4383e","android_client_info":{"package_name":"com.bayteo.app"}},"api_key":[{"current_key":"AIzaSyDovLKo3djdRbs963vqKdbj-geRWyzMTrg"}]}],"configuration_version":"1"}
+          {"project_info":{"project_number":"373569369755","project_id":"bayteo-app"},"client":[{"client_info":{"mobilesdk_app_id":"1:373569369755:android:95bbf5d832654adea4383e","android_client_info":{"package_name":"com.bayteo.app"}},"api_key":[{"current_key":"AIzaSyDoO3MN-Uxhj2MewlCbgscThBi8PsuaLp4"}]}],"configuration_version":"1"}
           X
           sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           npx cap sync android
@@ -47,8 +47,8 @@ jobs:
           import re
           p='native/android/app/build.gradle'
           s=open(p).read()
-          s=re.sub(r'versionCode \d+','versionCode 23',s)
-          s=re.sub(r'versionName "[^"]*"','versionName "2.3"',s)
+          s=re.sub(r'versionCode \d+','versionCode 24',s)
+          s=re.sub(r'versionName "[^"]*"','versionName "2.4"',s)
           s=re.sub(r'(buildTypes\s*\{\s*release\s*\{)',r'\1\n            signingConfig signingConfigs.release',s,1)
           sc="""    signingConfigs {
               release {

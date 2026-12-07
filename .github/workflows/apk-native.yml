@@ -195,15 +195,21 @@ jobs:
           adb shell input keyevent KEYCODE_HOME
           sleep 4
           adb exec-out screencap -p > emu-launcher-home.png
-          adb shell input swipe 540 1900 540 800 500
+          adb shell wm size
+          adb shell input tap 228 1348
           sleep 4
-          adb exec-out screencap -p > emu-launcher-drawer.png
+          adb exec-out screencap -p > emu-drawer-tap.png
+          adb shell input keyevent KEYCODE_HOME
+          sleep 2
+          adb shell input swipe 364 1400 364 500 400
+          sleep 4
+          adb exec-out screencap -p > emu-drawer-swipe.png
           adb shell am start -n com.bayteo.app/.MainActivity
-          sleep 3
+          sleep 1
           adb exec-out screencap -p > emu-splash.png
-          sleep 5
+          sleep 2
           adb exec-out screencap -p > emu-splash2.png
-          sleep 22
+          sleep 25
           adb shell dumpsys activity activities | grep -E "ResumedActivity" | head -3
           echo NET; adb shell ping -c 2 -W 3 8.8.8.8 | tail -3; adb shell ping -c 2 -W 3 mcodbcxqdpyryeepbknw.supabase.co | tail -3
           sleep 25

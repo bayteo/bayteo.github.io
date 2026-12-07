@@ -24,9 +24,9 @@ jobs:
           set -e
           mkdir -p native/www && cd native
           npm init -y >/dev/null
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/status-bar@6 @capacitor/app@6 @capacitor/push-notifications@6 --no-audit --no-fund
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/status-bar@6 @capacitor/app@6 @capacitor/push-notifications@6 @capacitor/splash-screen@6 --no-audit --no-fund
           cat > capacitor.config.json <<'X'
-          {"appId":"com.bayteo.app","appName":"BAYTEO","webDir":"www","server":{"url":"https://bayteo.github.io/app/","androidScheme":"https","errorPath":"offline.html","allowNavigation":["bayteo.github.io","*.supabase.co","*.tile.openstreetmap.org","unpkg.com"]},"android":{"allowMixedContent":false}}
+          {"appId":"com.bayteo.app","appName":"BAYTEO","webDir":"www","server":{"url":"https://bayteo.github.io/app/","androidScheme":"https","errorPath":"offline.html","allowNavigation":["bayteo.github.io","*.supabase.co","*.tile.openstreetmap.org","unpkg.com"]},"android":{"allowMixedContent":false},"plugins":{"SplashScreen":{"launchShowDuration":2000,"launchAutoHide":true,"launchFadeOutDuration":200,"backgroundColor":"#0F5A46","androidSplashResourceName":"splash_logo","androidScaleType":"CENTER","showSpinner":false,"splashFullScreen":true,"splashImmersive":false}}}
           X
           cat > www/index.html <<'X'
           <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAYTEO</title><body style="font-family:sans-serif;text-align:center;padding:40px">BAYTEO</body>

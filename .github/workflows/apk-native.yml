@@ -216,7 +216,11 @@ jobs:
           KS_PATH: /tmp/bayteo.p12
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
-          ./gradlew assembleRelease --no-daemon --stacktrace
+          for i in 1 2 3 4; do
+            ./gradlew assembleRelease --no-daemon --stacktrace && break
+            echo "gradle attempt $i failed; retrying in 30s"; sleep 30
+          done
+          test -f app/build/outputs/apk/release/app-release.apk || { echo "BUILD FAILED after 4 attempts"; exit 1; }
           ls -l app/build/outputs/apk/release/
       - name: Publish the APK and the download page
         run: |

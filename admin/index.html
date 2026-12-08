@@ -272,16 +272,27 @@ async function prcPg(p){
  const np=$('npadd');if(np)np.onclick=async()=>{try{await api('/rest/v1/prices',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({key:$('npk').value.trim(),kind:$('npt').value,label_ar:$('npa').value.trim(),label_en:$('npe').value.trim(),amount:+$('npm').value})});toast('تم');prcPg(p)}catch(e){toast('فشل: تحقق من المفتاح')}};
  const nl=$('nladd');if(nl)nl.onclick=async()=>{try{await api('/rest/v1/plans',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({code:$('nli').value.trim(),name_ar:$('nla').value.trim(),name_en:$('nle').value.trim(),price:+$('nlp').value,period:$('nlr').value})});toast('تم');prcPg(p)}catch(e){toast('فشل: تحقق من المعرف')}};
 }
+var ACF={st:'',arch:false};
 async function acmpPg(p){
  p.innerHTML='<div class="cd">جار التحميل...</div>';
  let C=[];
- try{C=await api('/rest/v1/campaigns?select=*,listings(title_ar,title_en)&order=created_at.desc&limit=200')}catch(e){p.innerHTML='<div class="empty">تعذر التحميل</div>';return}
- const ST={requested:'قيد المراجعة',active:'نشطة',ended:'منتهية',rejected:'مرفوضة'};
- p.innerHTML=`<div class="cd"><h3>طلبات حملات المشاهدات</h3><p class="sub">التفعيل يدوي: راجع الطلب ثم فعّله أو ارفضه مع ملاحظة. لا يوجد دفع إلكتروني حالياً.</p>
- ${C.length?`<div class="cd tb"><table><tr><th>التاريخ</th><th>الإعلان</th><th>الباقة</th><th>المبلغ</th><th>الحالة</th><th>ملاحظة</th><th></th></tr>${C.map(c=>`<tr data-cid="${c.id}"><td>${(c.created_at||'').slice(0,10)}</td><td>${E((c.listings&&(c.listings.title_ar||c.listings.title_en))||c.listing_id)}</td><td>${E(c.price_key||'')}</td><td>${c.amount!=null?c.amount:'—'}</td><td>${ST[c.status]||c.status}</td><td><input class="f" data-note value="${E(c.admin_note||'')}"></td><td>${c.status==='requested'?`<button class="btn p sm" data-a="active">تفعيل</button> <button class="btn d sm" data-a="rejected">رفض</button>`:c.status==='active'?`<button class="btn sm" data-a="ended">إنهاء</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="sub">لا طلبات بعد</p>'}</div>`;
+ try{C=await api('/rest/v1/campaigns?select=*,listings(title_ar,title_en)&order=created_at.desc&limit=300')}catch(e){p.innerHTML='<div class="empty">تعذر التحميل</div>';return}
+ const ST={requested:'قيد المراجعة',active:'نشطة',paused:'موقوفة مؤقتاً',ended:'منتهية',rejected:'مرفوضة',archived:'مؤرشفة'};
+ const rows=C.filter(c=>(ACF.arch||c.status!=='archived')&&(!ACF.st||c.status===ACF.st));
+ const tot=C.reduce((a,c)=>a+(c.views_done||0),0),act=C.filter(c=>c.status==='active').length;
+ const btn=c=>{const b=[];if(c.status==='requested')b.push(['approve','تفعيل','p'],['reject','رفض','d']);if(c.status==='active')b.push(['pause','إيقاف مؤقت',''],['end','إنهاء','']);if(c.status==='paused')b.push(['resume','استئناف','p'],['end','إنهاء','']);if(['paused','ended','rejected'].indexOf(c.status)>=0)b.push(['archive','أرشفة','']);if(['requested','active','paused'].indexOf(c.status)>=0)b.push(['edit','تعديل','']);return b.map(x=>`<button class="btn sm ${x[2]}" data-a="${x[0]}">${x[1]}</button>`).join(' ')};
+ p.innerHTML=`<div class="cd"><h3>حملات المشاهدات</h3><p class="sub">التفعيل يدوي بعد مراجعة الطلب. المشاهدات المعروضة حقيقية فقط (تُحتسب من زيارات الإعلان المنشور أثناء كون الحملة نشطة وضمن تواريخها). لا يوجد خصم تلقائي ولا دفع إلكتروني.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><span class="cd" style="padding:8px 14px;margin:0">نشطة: <b>${act}</b></span><span class="cd" style="padding:8px 14px;margin:0">إجمالي المشاهدات المحتسبة: <b>${tot}</b></span></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><select class="f" id="acs"><option value="">كل الحالات</option>${Object.keys(ST).map(k=>`<option value="${k}"${ACF.st===k?' selected':''}>${ST[k]}</option>`).join('')}</select><label><input type="checkbox" id="aca"${ACF.arch?' checked':''}> إظهار المؤرشفة</label></div>
+ ${rows.length?`<div class="cd tb"><table><tr><th>التاريخ</th><th>الإعلان</th><th>الباقة</th><th>المبلغ</th><th>المشاهدات</th><th>الفترة</th><th>الحالة</th><th>ملاحظة</th><th></th></tr>${rows.map(c=>`<tr data-cid="${c.id}"><td>${(c.created_at||'').slice(0,10)}</td><td>${E((c.listings&&(c.listings.title_ar||c.listings.title_en))||c.listing_id)}</td><td>${E(c.price_key||'')}</td><td>${c.amount!=null?c.amount:'—'}</td><td>${c.views_done||0} / ${c.views_target||'∞'}</td><td>${c.starts_on||'—'} ← ${c.ends_on||'—'}</td><td>${ST[c.status]||c.status}</td><td><input class="f" data-note value="${E(c.admin_note||'')}"></td><td>${btn(c)}</td></tr>`).join('')}</table></div>`:'<p class="sub">لا حملات مطابقة</p>'}</div>`;
+ $('acs').onchange=e=>{ACF.st=e.target.value;acmpPg(p)};$('aca').onchange=e=>{ACF.arch=e.target.checked;acmpPg(p)};
  p.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{
-  const tr=b.closest('tr'),o={status:b.dataset.a,admin_note:tr.querySelector('[data-note]').value};
-    try{await api('/rest/v1/campaigns?id=eq.'+tr.dataset.cid,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(o)});toast('تم');acmpPg(p)}catch(e){toast('فشل')}
+  const tr=b.closest('tr'),id=tr.dataset.cid,a=b.dataset.a,c=C.find(x=>x.id===id),note=tr.querySelector('[data-note]').value||null;
+  const o={p_id:id,p_action:a,p_note:note};
+  if(a==='edit'){const v=prompt('عدد المشاهدات المستهدف (فارغ = بدون تغيير)',c.views_target||'');const am=prompt('المبلغ (فارغ = بدون تغيير)',c.amount==null?'':c.amount);const s=prompt('تاريخ البداية YYYY-MM-DD (فارغ = بدون تغيير)',c.starts_on||'');const e=prompt('تاريخ النهاية YYYY-MM-DD (فارغ = بدون تغيير)',c.ends_on||'');
+   if(v&&String(v)!==String(c.views_target))o.p_views=+v;if(am!==null&&am!==''&&String(am)!==String(c.amount))o.p_amount=+am;if(s&&s!==c.starts_on)o.p_start=s;if(e&&e!==c.ends_on)o.p_end=e;if(Object.keys(o).length===3&&!note){return}}
+  else if(a==='end'||a==='archive'||a==='reject'){if(!confirm('تأكيد: '+b.textContent+'؟'))return}
+  try{await api('/rest/v1/rpc/admin_campaign_set',{method:'POST',body:JSON.stringify(o)});toast('تم');acmpPg(p)}catch(e){toast('لا تملك الصلاحية أو الإجراء غير مسموح')}
  });
 }
 async function entPg(p){

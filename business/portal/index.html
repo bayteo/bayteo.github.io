@@ -1,0 +1,62 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BAYTEO — بوابتك</title><link rel="stylesheet" href="../../assets/baytee.css">
+<style>
+body{margin:0;background:#f6f4ef;color:#1d1b16;font-family:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+.hd{display:flex;align-items:center;gap:10px;padding:16px 4px}
+.hd img{width:38px;height:38px}
+.hd b{font-size:18px}
+.hd span{color:#0e4d3a;background:#e4efe9;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;margin-inline-start:auto}
+.cd{background:#fff;border:1px solid #e7e2d8;border-radius:16px;padding:16px;margin-bottom:12px}
+h3{margin:0 0 10px;font-size:16px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:#faf9f6;border:1px solid #eee9dd;border-radius:12px;padding:12px;text-align:center}
+.k b{display:block;font-size:20px;color:#0e4d3a}
+.k span{font-size:12px;color:#6b675c}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:8px 6px;border-bottom:1px solid #f0ece2;text-align:right}
+th{color:#6b675c;font-weight:600}
+.badge{background:#eef3f0;color:#0e4d3a;border-radius:8px;padding:2px 8px;font-size:12px}
+.btn{background:#0e4d3a;color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;font-family:inherit;font-size:14px;cursor:pointer;width:100%}
+.btn.s{width:auto;padding:8px 14px;font-size:13px}
+.f{width:100%;border:1px solid #ddd6c8;border-radius:12px;padding:11px;font-family:inherit;font-size:14px;margin:6px 0;box-sizing:border-box}
+.sub{color:#6b675c;font-size:13px}
+.err{color:#a33a2a}
+@media print{.np{display:none!important}.wrap{padding:0}.cd{border:0}}
+</style></head><body><div class="wrap">
+<div class="hd"><img src="../../assets/icon.svg" alt="BAYTEO"><div><b>BAYTEO</b><div class="sub" id="agn"></div></div><span id="kd"></span></div>
+<div id="out"></div>
+<script>
+const SB='https://mcodbcxqdpyryeepbknw.supabase.co',KEY='sb_publishable_eGHtld2jG9FkJmvuL9_H2g_PLFuGKsq';
+const tok=new URLSearchParams(location.search).get('t')||'';
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=v=>(+v||0).toLocaleString('en');
+const out=document.getElementById('out');
+async function rpc(name,body){const r=await fetch(SB+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());return r.json()}
+const MST={due:'مستحق',paid:'مسدد'};
+const KND={receipt:'قبض',payment:'صرف'};
+const XST={open:'مفتوحة',in_progress:'قيد التنفيذ',done:'منجزة'};
+async function boot(){
+ if(!tok){out.innerHTML='<div class="cd"><p class="err">الرابط غير مكتمل. اطلب الرابط من مكتبك العقاري.</p></div>';return}
+ let d=null;try{d=await rpc('biz_portal_data',{tok})}catch(e){}
+ if(!d){out.innerHTML='<div class="cd"><p class="err">هذا الرابط غير صالح أو أُلغي. اطلب رابطاً جديداً من مكتبك العقاري.</p></div>';return}
+ document.getElementById('agn').textContent=d.agency||'';
+ document.getElementById('kd').textContent=d.kind==='owner'?'بوابة المالك':'بوابة المستأجر';
+ const pays=d.payments||[],contracts=d.contracts||[],maint=d.maintenance||[];
+ const paid=pays.filter(p=>p.status==='paid').reduce((s,p)=>s+ +p.amount,0),due=pays.filter(p=>p.status==='due').reduce((s,p)=>s+ +p.amount,0);
+ let h=`<div class="cd"><h3>أهلاً ${E(d.name)}</h3><div class="kp">
+  <div class="k"><b>${fmtN(paid)}</b><span>${d.kind==='owner'?'إجمالي المحصل':'إجمالي المسدد'} (ر.س)</span></div>
+  <div class="k"><b>${fmtN(due)}</b><span>مستحقات غير مسددة (ر.س)</span></div>
+  <div class="k"><b>${contracts.filter(c=>c.status==='active').length}</b><span>عقود نشطة</span></div>
+  <div class="k"><b>${maint.filter(m=>m.status!=='done').length}</b><span>طلبات صيانة مفتوحة</span></div></div>
+  <button class="btn np" style="margin-top:12px" onclick="window.print()">طباعة / حفظ PDF</button></div>`;
+ h+=`<div class="cd"><h3>العقود</h3>${contracts.length?`<table><tr><th>الوحدة</th><th>العقار</th><th>الإيجار</th><th>من</th><th>إلى</th><th>الحالة</th></tr>${contracts.map(c=>`<tr><td>${E(c.unit||'—')}</td><td>${E(c.property||'—')}</td><td>${fmtN(c.rent)}</td><td>${c.start_date||''}</td><td>${c.end_date||''}</td><td><span class="badge">${c.status==='active'?'نشط':(c.status==='ended'?'منتهٍ':'ملغي')}</span></td></tr>`).join('')}</table>`:'<p class="sub">لا توجد عقود بعد.</p>'}</div>`;
+ h+=`<div class="cd"><h3>السندات</h3>${pays.length?`<table><tr><th>#</th><th>الوحدة</th><th>النوع</th><th>المبلغ</th><th>التاريخ</th><th>الحالة</th></tr>${pays.map(p=>`<tr><td>${p.voucher_no||'—'}</td><td>${E(p.unit||'—')}</td><td>${KND[p.kind]||E(p.kind)}</td><td>${fmtN(p.amount)}</td><td>${p.status==='paid'?(p.paid_at||''):(p.due_date||'')}</td><td><span class="badge">${MST[p.status]||E(p.status)}</span></td></tr>`).join('')}</table>`:'<p class="sub">لا توجد سندات بعد.</p>'}</div>`;
+ if(d.can_request)h+=`<div class="cd np"><h3>طلب صيانة جديد</h3><input class="f" id="mt" placeholder="عنوان الطلب (مثال: تسريب مكيف)"><textarea class="f" id="md" rows="3" placeholder="تفاصيل إضافية (اختياري)"></textarea><button class="btn" id="ms">إرسال الطلب</button><div class="sub" id="me"></div></div>`;
+ h+=`<div class="cd"><h3>طلبات الصيانة</h3>${maint.length?`<table><tr><th>العنوان</th><th>الوحدة</th><th>التاريخ</th><th>الحالة</th></tr>${maint.map(m=>`<tr><td>${E(m.title||'')}</td><td>${E(m.unit||'—')}</td><td>${m.date||''}</td><td><span class="badge">${XST[m.status]||E(m.status)}</span></td></tr>`).join('')}</table>`:'<p class="sub">لا توجد طلبات.</p>'}</div>`;
+ h+='<p class="sub np" style="text-align:center">هذه البوابة للعرض وطلبات الصيانة فقط · BAYTEO</p>';
+ out.innerHTML=h;
+ const ms=document.getElementById('ms');
+ if(ms)ms.onclick=async()=>{const t=document.getElementById('mt').value.trim(),dd=document.getElementById('md').value.trim(),me=document.getElementById('me');me.textContent='';if(t.length<2){me.textContent='اكتب عنوان الطلب';return}try{await rpc('biz_portal_maint',{tok,p_title:t,p_details:dd||null});me.textContent='تم إرسال الطلب بنجاح';setTimeout(boot,1200)}catch(e){me.textContent='تعذر الإرسال، حاول لاحقاً'}};
+}
+boot();
+</script></body></html>
